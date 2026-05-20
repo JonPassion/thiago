@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Website Portal</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#edf1ef;
+        }
+
+        .top-bar{
+            background:#1f6f63;
+            padding:20px 5%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+        }
+
+        .logo{
+            color:white;
+            font-size:32px;
+            font-weight:bold;
+        }
+
+        .menu{
+            display:flex;
+            gap:30px;
+            align-items:center;
+            flex-wrap:wrap;
+        }
+
+        .menu a{
+            text-decoration:none;
+            color:white;
+            font-size:18px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .menu a:hover{
+            color:#ffd700;
+        }
+
+        .phone{
+            color:white;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        .hero{
+            height:90vh;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .slide{
+            position:absolute;
+            width:100%;
+            height:100%;
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            color:white;
+            opacity:0;
+            animation:slideShow 21s infinite;
+        }
+
+        .slide::before{
+            content:"";
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.55);
+        }
+
+        .slide-content{
+            position:relative;
+            z-index:2;
+            max-width:900px;
+            padding:20px;
+        }
+
+        .slide-content h2{
+            font-size:65px;
+            margin-bottom:20px;
+            line-height:1.2;
+        }
+
+        .slide-content p{
+            font-size:28px;
+            line-height:1.6;
+        }
+
+        .slide1{
+            background-image:url('images/icon.png');
+            animation-delay:0s;
+        }
+
+        .slide2{
+            background-image:url('images/rs.png');
+            animation-delay:7s;
+        }
+
+        .slide3{
+            background-image:url('images/con.png');
+            animation-delay:14s;
+        }
+
+        @keyframes slideShow{
+
+            0%{
+                opacity:0;
+            }
+
+            5%{
+                opacity:1;
+            }
+
+            28%{
+                opacity:1;
+            }
+
+            33%{
+                opacity:0;
+            }
+
+            100%{
+                opacity:0;
+            }
+        }
+
+        .portal-wrapper{
+            width:92%;
+            margin:-90px auto 60px auto;
+            background:#1f6f63;
+            border-radius:30px;
+            padding:45px;
+            position:relative;
+            z-index:20;
+            box-shadow:0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        .portal-top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:30px;
+            margin-bottom:40px;
+            flex-wrap:wrap;
+        }
+
+        .portal-text h1{
+            color:white;
+            font-size:36px;
+            margin-bottom:12px;
+        }
+
+        .portal-text p{
+            color:white;
+            font-size:18px;
+            line-height:1.6;
+        }
+
+        .portal-cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+            gap:25px;
+        }
+
+        .portal-card{
+            background:rgba(255,255,255,0.12);
+            border-radius:22px;
+            padding:30px;
+            border:1px solid rgba(255,255,255,0.15);
+            transition:0.4s;
+        }
+
+        .portal-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .portal-card .icon{
+            width:70px;
+            height:70px;
+            background:rgba(255,255,255,0.15);
+            border-radius:20px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:32px;
+            margin-bottom:22px;
+        }
+
+        .portal-card h3{
+            color:white;
+            font-size:25px;
+            margin-bottom:15px;
+        }
+
+        .portal-card p{
+            color:white;
+            line-height:1.7;
+            font-size:16px;
+            margin-bottom:25px;
+        }
+
+        .portal-btn{
+            display:inline-block;
+            background:#e91e63;
+            color:white;
+            text-decoration:none;
+            padding:12px 24px;
+            border-radius:10px;
+            font-size:15px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .portal-btn:hover{
+            background:#c2185b;
+        }
+
+        .departments{
+            padding:90px 6%;
+            background:white;
+        }
+
+        .dept-title{
+            text-align:center;
+            margin-bottom:60px;
+        }
+
+        .dept-title h4{
+            color:#1f6f63;
+            font-size:20px;
+            margin-bottom:15px;
+        }
+
+        .dept-title h1{
+            font-size:60px;
+            color:#0f172a;
+            margin-bottom:20px;
+        }
+
+        .dept-title p{
+            max-width:800px;
+            margin:auto;
+            font-size:22px;
+            color:#555;
+            line-height:1.7;
+        }
+
+        .dept-cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .dept-card{
+            background:white;
+            border-radius:25px;
+            overflow:hidden;
+            box-shadow:0 10px 35px rgba(0,0,0,0.08);
+            transition:0.4s;
+        }
+
+        .dept-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .dept-image{
+            height:220px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:70px;
+            color:white;
+        }
+
+        .science{
+            background:#0f9d8a;
+        }
+
+        .commercials{
+            background:#2563eb;
+        }
+
+        .arts{
+            background:#9333ea;
+        }
+
+        .technical{
+            background:#f97316;
+        }
+
+        .dept-content{
+            padding:35px;
+        }
+
+        .dept-content h2{
+            font-size:30px;
+            margin-bottom:18px;
+        }
+
+        .dept-content p{
+            color:#555;
+            line-height:1.8;
+            margin-bottom:25px;
+            font-size:17px;
+        }
+
+        .dept-btn{
+            display:inline-block;
+            text-decoration:none;
+            color:white;
+            padding:13px 28px;
+            border-radius:10px;
+            font-weight:bold;
+        }
+
+        .science-btn{
+            background:#0f9d8a;
+        }
+
+        .commercials-btn{
+            background:#2563eb;
+        }
+
+        .arts-btn{
+            background:#9333ea;
+        }
+
+        .technical-btn{
+            background:#f97316;
+        }
+
+        .announcements{
+            padding:100px 5%;
+            background:#f7f8f7;
+        }
+
+        .announce-title{
+            text-align:center;
+            margin-bottom:70px;
+        }
+
+        .announce-title h4{
+            color:#15805d;
+            font-size:22px;
+            margin-bottom:15px;
+            font-weight:bold;
+            letter-spacing:1px;
+        }
+
+        .announce-title h1{
+            font-size:72px;
+            color:#07133b;
+            margin-bottom:25px;
+            font-weight:800;
+            line-height:1.1;
+        }
+
+        .announce-title p{
+            max-width:760px;
+            margin:auto;
+            font-size:26px;
+            line-height:1.7;
+            color:#5b6475;
+        }
+
+        .announce-line{
+            margin-top:30px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:18px;
+        }
+
+        .announce-line span{
+            width:70px;
+            height:3px;
+            background:#15805d;
+            border-radius:10px;
+        }
+
+        .announce-line .icon{
+            font-size:26px;
+            color:#15805d;
+        }
+
+        .announcement-cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+            gap:28px;
+        }
+
+        .announcement-card{
+            background:white;
+            border-radius:28px;
+            overflow:hidden;
+            position:relative;
+            box-shadow:0 10px 35px rgba(0,0,0,0.08);
+            transition:0.4s;
+        }
+
+        .announcement-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .announcement-image{
+            height:260px;
+            background-size:cover;
+            background-position:center;
+            position:relative;
+        }
+
+        .announcement-image.a{
+            background-image:url('images/a.png');
+        }
+
+        .announcement-image.b{
+            background-image:url('images/b.png');
+        }
+
+        .announcement-image.c{
+            background-image:url('images/c.png');
+        }
+
+        .announcement-image.d{
+            background-image:url('images/d.png');
+        }
+
+        .announce-date{
+            position:absolute;
+            top:18px;
+            left:18px;
+            background:#0f8a6d;
+            color:white;
+            width:95px;
+            border-radius:20px;
+            text-align:center;
+            padding:15px 10px;
+            border:2px solid rgba(255,255,255,0.5);
+        }
+
+        .announce-date h2{
+            font-size:34px;
+            line-height:1;
+            margin-bottom:6px;
+        }
+
+        .announce-date p{
+            font-size:16px;
+            line-height:1.4;
+            font-weight:bold;
+        }
+
+        .announcement-content{
+            padding:35px 30px 30px;
+            text-align:center;
+            position:relative;
+        }
+
+        .announcement-icon{
+            width:95px;
+            height:95px;
+            background:#eef7f4;
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:42px;
+            color:#0f8a6d;
+            margin:-82px auto 25px auto;
+            position:relative;
+            z-index:5;
+            border:8px solid white;
+        }
+
+        .announcement-content h2{
+            font-size:26px;
+            color:#0d4d3f;
+            margin-bottom:20px;
+            line-height:1.3;
+        }
+
+        .announcement-content p{
+            color:#5d6472;
+            line-height:1.9;
+            font-size:18px;
+            margin-bottom:28px;
+        }
+
+        .announce-btn{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:15px;
+            background:#0d6b53;
+            color:white;
+            text-decoration:none;
+            padding:16px 34px;
+            border-radius:12px;
+            font-size:20px;
+            font-weight:bold;
+            transition:0.3s;
+            min-width:220px;
+        }
+
+        .announce-btn:hover{
+            background:#094c3b;
+        }
+        
+        /* PAYMENT SECTION */
+
+.payment-section{
+    background:linear-gradient(to right,#145238,#1f6f63);
+    padding:90px 5% 140px;
+    text-align:center;
+}
+
+.payment-heading h1{
+    color:white;
+    font-size:72px;
+    margin-bottom:20px;
+    font-weight:700;
+}
+
+.payment-heading p{
+    color:#f1f5f9;
+    font-size:28px;
+    line-height:1.6;
+}
+
+.payment-box{
+    background:#f4f4f4;
+    max-width:1300px;
+    margin:70px auto 0;
+    border-radius:30px;
+    padding:45px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+    text-align:left;
+}
+
+.payment-progress-text{
+    font-size:28px;
+    color:#555;
+    margin-bottom:30px;
+}
+
+.payment-bar{
+    width:100%;
+    height:28px;
+    background:#dddddd;
+    border-radius:50px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.payment-fill{
+    width:50%;
+    height:100%;
+    background:#2196f3;
+    border-radius:50px;
+}
+
+.payment-paid{
+    color:#0b84d8;
+    font-size:40px;
+    font-weight:bold;
+    margin-bottom:40px;
+}
+
+.payment-content{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+    align-items:center;
+}
+
+.payment-card{
+    background:white;
+    border-radius:25px;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.payment-card h1{
+    font-size:90px;
+    color:#0f3f35;
+    margin-bottom:15px;
+    line-height:1;
+}
+
+.payment-card h3{
+    font-size:28px;
+    color:#1f4b43;
+    letter-spacing:2px;
+    margin-bottom:25px;
+}
+
+.payment-card p{
+    font-size:20px;
+    line-height:1.7;
+    color:#666;
+}
+
+.payment-btn-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.payment-btn{
+    background:#2f7d5f;
+    color:white;
+    text-decoration:none;
+    padding:34px 70px;
+    border-radius:22px;
+    font-size:34px;
+    font-weight:bold;
+    transition:0.3s;
+    display:inline-block;
+}
+
+.payment-btn:hover{
+    background:#1f6f63;
+}
+
+        footer{
+            background:#145238;
+            color:white;
+            text-align:center;
+            padding:25px;
+            font-size:18px;
+        }
+
+        @media(max-width:768px){
+
+            .top-bar{
+                flex-direction:column;
+                gap:20px;
+                text-align:center;
+            }
+
+            .menu{
+                justify-content:center;
+            }
+
+            .slide-content h2{
+                font-size:42px;
+            }
+
+            .slide-content p{
+                font-size:22px;
+            }
+
+            .portal-wrapper{
+                width:94%;
+                margin-top:-50px;
+                padding:25px;
+            }
+
+            .portal-top{
+                flex-direction:column;
+                align-items:flex-start;
+            }
+
+            .portal-text h1{
+                font-size:28px;
+            }
+
+            .portal-text p{
+                font-size:16px;
+            }
+
+            .dept-title h1{
+                font-size:40px;
+            }
+
+            .dept-title p{
+                font-size:18px;
+            }
+
+            .phone{
+                font-size:20px;
+            }
+
+            .announce-title h1{
+                font-size:44px;
+            }
+
+            .announce-title p{
+    font-size:19px;
+}
+
+.announcement-image{
+    height:220px;
+}
+
+.payment-heading h1{
+    font-size:42px;
+}
+
+.payment-heading p{
+    font-size:20px;
+}
+
+.payment-box{
+    padding:25px;
+}
+
+.payment-progress-text{
+    font-size:22px;
+}
+
+.payment-paid{
+    font-size:28px;
+}
+
+.payment-card h1{
+    font-size:60px;
+}
+
+.payment-btn{
+    width:100%;
+    text-align:center;
+    font-size:26px;
+    padding:24px;
+}
+}
+
+ /* ATTRACTIVE FOOTER */
+
+.main-footer{
+    background:#0b2e28;
+    color:white;
+    padding:80px 6% 30px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+    margin-bottom:50px;
+}
+
+.footer-box h2{
+    font-size:32px;
+    margin-bottom:20px;
+    color:#ffffff;
+}
+
+.footer-box h3{
+    font-size:24px;
+    margin-bottom:22px;
+    color:#ffd700;
+}
+
+.footer-box p{
+    line-height:1.9;
+    color:#d6d6d6;
+    font-size:17px;
+}
+
+.footer-links a{
+    display:block;
+    text-decoration:none;
+    color:#d6d6d6;
+    margin-bottom:14px;
+    font-size:17px;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#ffd700;
+    padding-left:8px;
+}
+
+.footer-contact p{
+    margin-bottom:16px;
+}
+
+.footer-social{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+.footer-social a{
+    width:50px;
+    height:50px;
+    background:#145238;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-decoration:none;
+    font-size:22px;
+    transition:0.3s;
+}
+
+.footer-social a:hover{
+    background:#ffd700;
+    color:#0b2e28;
+    transform:translateY(-5px);
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.15);
+    padding-top:25px;
+    text-align:center;
+}
+
+.footer-bottom p{
+    color:#d6d6d6;
+    font-size:17px;
+    line-height:1.8;
+}
+
+   </style>
+
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="logo">Student Website Portal</div>
+        <div class="menu">
+            <a href="login.php">Home</a>
+            <a href="login.php">About Us</a>
+            <a href="login.php">Academics</a>
+            <a href="login.php">Results</a>
+            <a href="login.php">Contact</a>
+        </div>
+        <div class="phone">+263 71 161 0500</div>
+    </div>
+
+    <section class="hero">
+        <div class="slide slide1">
+            <div class="slide-content">
+                <h2>Excellence Begins With Access</h2>
+                <p>Admins empower, teachers guide and students achieve through seamless connection.</p>
+            </div>
+        </div>
+
+        <div class="slide slide2">
+            <div class="slide-content">
+                <h2>Empower Education</h2>
+                <p>Find resources, announcements, and department information in one portal.</p>
+            </div>
+        </div>
+
+        <div class="slide slide3">
+            <div class="slide-content">
+                <h2>Stay Connected</h2>
+                <p>Track payments, admissions, and updates from your school with ease.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="portal-wrapper">
+
+        <div class="portal-top">
+
+            <div class="portal-text">
+
+                <h1>
+                    Empower Education, Simplify Access
+                </h1>
+
+                <p>
+                    Access every school service from one smart modern platform.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="portal-cards">
+
+            <div class="portal-card">
+
+                <div class="icon">👨‍💼</div>
+
+                <h3>Admin Portal</h3>
+
+                <p>
+                    Manage students, teachers, classes and school operations efficiently.
+                </p>
+                <a href="login.php" class="portal-btn">
+                    Login
+                </a>
+                
+            </div>
+
+            <div class="portal-card">
+
+                <div class="icon">👩‍🏫</div>
+
+                <h3>Teacher Portal</h3>
+
+                <p>
+                    Upload marks, manage subjects and guide student progress easily.
+                </p>
+
+                <a href="login.php" class="portal-btn">
+                    Login
+                </a>
+
+            </div>
+
+            <div class="portal-card">
+
+                <div class="icon">🎓</div>
+
+                <h3>Student Portal</h3>
+
+                <p>
+                    Access results, subjects, reports and learning information anytime.
+                </p>
+
+               <a href="login.php" class="portal-btn">
+                   Login
+               </a>
+
+            </div>
+
+            <div class="portal-card">
+
+                <div class="icon">💰</div>
+
+                <h3>Fee Structure</h3>
+
+                <p>
+                    View school fees, payment plans and balance information easily.
+                </p>
+
+                <a href="login.php" class="portal-btn">
+                    View Fees
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="departments">
+
+        <div class="dept-title">
+
+            <h4>OUR ACADEMICS</h4>
+
+            <h1>Academic Departments</h1>
+
+            <p>
+                Our school is divided into dynamic departments that ensure every student receives quality education and opportunities.
+            </p>
+
+        </div>
+
+        <div class="dept-cards">
+
+            <div class="dept-card">
+
+                <div class="dept-image science">
+                    🧪
+                </div>
+
+                <div class="dept-content">
+
+                    <h2>Science Department</h2>
+
+                    <p>
+                        Focused on innovation, discovery and practical learning in Biology, Chemistry and Physics.
+                    </p>
+
+                    <a href="login.php" class="dept-btn science-btn">
+                        Explore Department
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="dept-card">
+
+                <div class="dept-image commercials">
+                    📈
+                </div>
+
+                <div class="dept-content">
+
+                    <h2>Commercials Department</h2>
+
+                    <p>
+                        Equipping students with business, accounting and entrepreneurship skills for the future.
+                    </p>
+
+                    <a href="login.php" class="dept-btn commercials-btn">
+                        Explore Department
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="dept-card">
+
+                <div class="dept-image arts">
+                    🎨
+                </div>
+
+                <div class="dept-content">
+
+                    <h2>Arts Department</h2>
+
+                    <p>
+                        Developing creativity, communication and expression through arts and humanities subjects.
+                    </p>
+
+                    <a href="login.php" class="dept-btn arts-btn">
+                        Explore Department
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="dept-card">
+
+                <div class="dept-image technical">
+                    ⚙️
+                </div>
+
+                <div class="dept-content">
+
+                    <h2>Technical Department</h2>
+
+                    <p>
+                        Building practical skills in ICT, engineering and technical drawing for modern careers.
+                    </p>
+
+                    <a href="login.php" class="dept-btn technical-btn">
+                        Explore Department
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="announcements">
+
+        <div class="announce-title">
+
+            <h4>
+                📢 STAY INFORMED
+            </h4>
+
+            <h1>
+                Latest School Announcements
+            </h1>
+
+            <p>
+                Stay up to date with important news, events and updates happening in our school community.
+            </p>
+
+            <div class="announce-line">
+
+                <span></span>
+
+                <div class="icon">🎓</div>
+
+                <span></span>
+
+            </div>
+
+        </div>
+
+        <div class="announcement-cards">
+
+            <div class="announcement-card">
+
+                <div class="announcement-image a">
+
+                    <div class="announce-date">
+
+                        <h2>26</h2>
+
+                        <p>
+                            MAY <br> 2025
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="announcement-content">
+
+                    <div class="announcement-icon">
+                        📋
+                    </div>
+
+                    <h2>
+                        Mid-Term Exams <br> Start Monday
+                    </h2>
+
+                    <p>
+                        All students are reminded that mid-term examinations begin this coming Monday. Prepare well and stay focused.
+                    </p>
+
+                    <a href="login.php" class="announce-btn">
+                        Read More →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="announcement-card">
+
+                <div class="announcement-image b">
+
+                    <div class="announce-date">
+
+                        <h2>20</h2>
+
+                        <p>
+                            MAY <br> 2025
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="announcement-content">
+
+                    <div class="announcement-icon">
+                        👥
+                    </div>
+
+                    <h2>
+                        Form 1 Enrollment <br> Open
+                    </h2>
+
+                    <p>
+                        We are now accepting applications for Form 1 for the 2026 academic year. Apply early to secure your place.
+                    </p>
+
+                    <a href="login.php" class="announce-btn">
+                        Read More →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="announcement-card">
+
+                <div class="announcement-image c">
+
+                    <div class="announce-date">
+
+                        <h2>23</h2>
+
+                        <p>
+                            MAY <br> 2025
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="announcement-content">
+
+                    <div class="announcement-icon">
+                        ⚽
+                    </div>
+
+                    <h2>
+                        Sports Day <br> This Friday
+                    </h2>
+
+                    <p>
+                        Join us this Friday for our annual Sports Day. Lots of exciting activities and team competitions.
+                    </p>
+
+                    <a href="login.php" class="announce-btn">
+                        Read More →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="announcement-card">
+
+                <div class="announcement-image d">
+
+                    <div class="announce-date">
+
+                        <h2>24</h2>
+
+                        <p>
+                            MAY <br> 2025
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="announcement-content">
+
+                    <div class="announcement-icon">
+                        📄
+                    </div>
+
+                    <h2>
+                        Results Now <br> Available
+                    </h2>
+
+                    <p>
+                        The Term 1 examination results are now available. Students can check their results on the portal.
+                    </p>
+
+                    <a href="login.php" class="announce-btn">
+                        Read More →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    
+    <section class="payment-section">
+
+    <div class="payment-heading">
+
+        <h1>
+            Pay Fees to Unlock Results
+        </h1>
+
+        <p>
+            Complete your fees and access your results instantly – excellence awaits.
+        </p>
+
+    </div>
+
+    <div class="payment-box">
+
+        <div class="payment-progress-text">
+            Payment progress: 50% completed
+        </div>
+
+        <div class="payment-bar">
+
+            <div class="payment-fill"></div>
+
+        </div>
+
+        <div class="payment-paid">
+            50% Paid
+        </div>
+
+        <div class="payment-content">
+
+    <div class="payment-card">
+
+        <h1 id="days">31</h1>
+
+        <h3>DAYS</h3>
+
+        <p>
+            Manage students <br>
+            and subjects
+        </p>
+
+    </div>
+
+    <div class="payment-card">
+
+        <h1 id="hours">24</h1>
+
+        <h3>HOURS</h3>
+
+        <p>
+            Enter marks <br>
+            and guide progress
+        </p>
+
+    </div>
+
+    <div class="payment-card">
+
+        <h1 id="minutes">60</h1>
+
+        <h3>MINUTES</h3>
+
+        <p>
+            Check results <br>
+            when fees are paid
+        </p>
+
+    </div>
+
+    <div class="payment-btn-box">
+
+        <a href="login.php" class="payment-btn">
+            Pay Now
+        </a>
+
+    </div>
+
+    </div>
+    </div>
+
+</section>
+
+    <footer>
+
+       
+
+    </footer>
+
+<script>
+
+let days = 31;
+let hours = 24;
+let minutes = 60;
+
+const daysEl = document.getElementById("days");
+const hoursEl = document.getElementById("hours");
+const minutesEl = document.getElementById("minutes");
+
+function updateCountdown(){
+
+    minutes--;
+
+    if(minutes < 0){
+        minutes = 59;
+        hours--;
+    }
+
+    if(hours < 0){
+        hours = 23;
+        days--;
+    }
+
+    if(days < 0){
+        days = 31;
+    }
+
+    daysEl.innerHTML = days < 10 ? "0" + days : days;
+    hoursEl.innerHTML = hours < 10 ? "0" + hours : hours;
+    minutesEl.innerHTML = minutes < 10 ? "0" + minutes : minutes;
+}
+
+setInterval(updateCountdown, 1000);
+
+</script>
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+
+            <h2>Student Website Portal</h2>
+
+            <p>
+                Empowering students, teachers and administrators through one modern digital education platform designed for seamless learning and school management.
+            </p>
+
+            <div class="footer-social">
+                <a href="login.php">📘</a>
+                <a href="login.php">📷</a>
+                <a href="login.php">🐦</a>
+                <a href="login.php">▶</a>
+            </div>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <div class="footer-links">
+                <a href="login.php">Home</a>
+                <a href="login.php">About Us</a>
+                <a href="login.php">Academics</a>
+                <a href="login.php">Student Results</a>
+                <a href="login.php">Admissions</a>
+                <a href="login.php">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Student Services</h3>
+
+            <div class="footer-links">
+                <a href="login.php">Online Registration</a>
+                <a href="login.php">Fee Payments</a>
+                <a href="login.php">Timetable Access</a>
+                <a href="login.php">Exam Results</a>
+                <a href="login.php">Learning Materials</a>
+                <a href="login.php">Teacher Support</a>
+            </div>
+
+        </div>
+
+        <div class="footer-box footer-contact">
+
+            <h3>Contact Information</h3>
+
+            <p>📍 Harare, Zimbabwe</p>
+
+            <p>📞 +263 71 161 0500</p>
+
+            <p>📧 info@studentportal.com</p>
+
+            <p>⏰ Monday - Friday : 8AM - 5PM</p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Student Website Portal | All Rights Reserved | Designed For Modern Education
+        </p>
+
+    </div>
+
+</footer>
+</body>
+</html>
