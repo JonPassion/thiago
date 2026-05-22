@@ -2,10 +2,13 @@
 session_start();
 include 'auth.php';
 requireRole('student');
+include 'check_fee_status.php';
+denyStudentResultsAccess(false);
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Results - Student Portal</title>
@@ -252,7 +255,7 @@ requireRole('student');
         </div>
         <ul>
             <li>
-                <a href="students.php">
+                <a href="student_dashboard.php">
                     <i class="fa-solid fa-house"></i>
                     <span>Dashboard</span>
                 </a>
@@ -435,5 +438,6 @@ requireRole('student');
             window.print();
         }
     </script>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

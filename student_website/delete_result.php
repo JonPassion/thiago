@@ -13,7 +13,21 @@ if (!isset($data['id'])) {
 }
 
 $result_id = (int)$data['id'];
-$ok = db_execute($conn, "DELETE FROM results WHERE id = ?", 'i', [$result_id]);
+
+if (($_SESSION['user_role'] ?? '') === 'teacher') {
+    $teacherId = get_session_teacher_id();
+    require_once 'teacher_marking_helpers.php';
+    if (!teacher_owns_result($conn, $teacherId, $result_id)) {
+        http_response_code(403);
+        echo json_encode([
+            'success' => false,
+            'message' => 'You can only delete marks for your assigned students and subjects',
+        ]);
+        exit();
+    }
+}
+
+$ok = db_execute($conn, 'DELETE FROM results WHERE id = ?', 'i', [$result_id]);
 
 echo json_encode([
     'success' => $ok,

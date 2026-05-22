@@ -22,7 +22,10 @@ $student = db_fetch_one(
 );
 
 if ($student) {
-    echo json_encode(['student_name' => $student['student_name']]);
+    echo json_encode([
+        'student_id' => $student_id,
+        'student_name' => $student['student_name'],
+    ]);
 } else {
     echo json_encode(['error' => 'Student not found']);
 }

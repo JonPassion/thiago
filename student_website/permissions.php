@@ -6,6 +6,7 @@ requireRole('admin');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Permissions Management - Admin</title>
@@ -235,6 +236,13 @@ requireRole('admin');
                 </a>
             </li>
             <li>
+            <li>
+                <a href="backup.php">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Backup</span>
+                </a>
+            </li>
+
                 <a href="settings.php">
                     <i class="fa-solid fa-gear"></i>
                     <span>Settings</span>
@@ -367,5 +375,6 @@ requireRole('admin');
         // Load permissions on page load
         loadPermissions();
     </script>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

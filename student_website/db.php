@@ -75,14 +75,34 @@ if (!$conn) {
 
         $sqlite->exec("CREATE TABLE IF NOT EXISTS classes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            class_name TEXT
+            class_name TEXT UNIQUE,
+            class_teacher TEXT,
+            teacher_id INTEGER,
+            capacity INTEGER DEFAULT 40,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )");
+
+        $sqlite->exec("CREATE TABLE IF NOT EXISTS attendance (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            student_id TEXT NOT NULL,
+            class_name TEXT,
+            attendance_date TEXT NOT NULL,
+            status TEXT DEFAULT 'present',
+            marked_by INTEGER,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(student_id, attendance_date)
         )");
 
         $sqlite->exec("CREATE TABLE IF NOT EXISTS subjects (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             subject_name TEXT,
+            subject_code TEXT,
+            teacher_id INTEGER,
+            class_name TEXT,
+            department TEXT,
             description TEXT,
-            credits INTEGER DEFAULT 0
+            credits INTEGER DEFAULT 0,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )");
 
         $sqlite->exec("CREATE TABLE IF NOT EXISTS results (
@@ -195,6 +215,10 @@ if (!$conn) {
             die("SQLite fallback failed: " . $e->getMessage());
         }
     }
+}
+
+if ($conn) {
+    db_ensure_schema($conn);
 }
 
 ?>

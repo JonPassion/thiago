@@ -6,6 +6,7 @@ requireRole('admin');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Teachers Management</title>
@@ -198,6 +199,36 @@ table td{
     border-bottom:1px solid #ddd;
 }
 
+table th.col-password,
+table td.col-password{
+    width:72px;
+    max-width:72px;
+    padding:10px 6px;
+    vertical-align:middle;
+}
+
+table td.col-password code{
+    display:block;
+    max-width:68px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:10px;
+    line-height:1.2;
+}
+
+table td.actions-cell{
+    white-space:nowrap;
+    padding:10px 8px;
+    vertical-align:middle;
+}
+
+table td.actions-cell .action-btn{
+    padding:6px 10px;
+    font-size:12px;
+    margin-right:4px;
+}
+
 .action-btn{
     border:none;
     padding:8px 14px;
@@ -281,6 +312,13 @@ table td{
         </li>
 
         <li>
+            <a href="teacher_assignments.php">
+                <i class="fa-solid fa-user-check"></i>
+                <span>Assign Teachers</span>
+            </a>
+        </li>
+
+        <li>
             <a href="classes.php">
                 <i class="fa-solid fa-book-open"></i>
                 <span>Classes</span>
@@ -298,6 +336,13 @@ table td{
             <a href="reports.php">
                 <i class="fa-solid fa-chart-column"></i>
                 <span>Reports</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="backup.php">
+                <i class="fa-solid fa-database"></i>
+                <span>Backup</span>
             </a>
         </li>
 
@@ -410,10 +455,10 @@ table td{
                     <th>#</th>
 <th>Name</th>
 <th>Username</th>
-<th>Password</th>
 <th>Gender</th>
 <th>Subject</th>
 <th>Phone</th>
+<th class="col-password">Hash</th>
 <th>Actions</th>
                 </tr>
 
@@ -455,16 +500,13 @@ function loadTeachers(){
 
                 <td>${teacher.username}</td>
 
-                <td>${teacher.password}</td>
-
                 <td>${teacher.gender}</td>
 
                 <td>${teacher.subject}</td>
 
                 <td>${teacher.phone}</td>
-
-                <td>
-
+                <td class="col-password"><code title="${(teacher.password || '').replace(/"/g, '&quot;')}">${teacher.password_display || '—'}</code></td>
+                <td class="actions-cell">
                     <button class="action-btn edit"
                     onclick="editTeacher(${teacher.id})">
                         Edit
@@ -474,6 +516,10 @@ function loadTeachers(){
                     onclick="deleteTeacher(${teacher.id})">
                         Delete
                     </button>
+
+                    <a href="teacher_assignments.php?teacher_id=${teacher.id}" class="action-btn" style="display:inline-block;text-decoration:none;background:#1d5cff;margin-left:4px;">
+                        Assign
+                    </a>
 
                 </td>
 
@@ -517,8 +563,7 @@ function addTeacher(){
     .then(response => response.text())
     .then(data => {
 
-        if(data.trim() === "success"){
-
+        if (data.trim() === "Teacher Added Successfully" || data.trim() === "success") {
     alert("Teacher Added Successfully");
 
     // CLEAR INPUTS
@@ -540,44 +585,39 @@ function addTeacher(){
     });
 }
 function deleteTeacher(id){
-
-    if(confirm("Are you sure you want to delete this teacher?")){
-
-        let formData = new FormData();
-        formData.append("id", id);
-
-        fetch("delete_teacher.php", {
-            method: "POST",
-            body: formData
-        })
-
-        .then(response => response.text())
-        .then(data => {
-
-            alert(data);
-
-            loadTeachers();
-        });
-    }
+    if (!confirm('Delete this teacher? Class and subject assignments will be cleared.')) return;
+    fetch('delete_teacher.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert(data.message || (data.success ? 'Deleted' : 'Failed'));
+        if (data.success) loadTeachers();
+    })
+    .catch(() => alert('Delete request failed'));
 }
 
 function editTeacher(id){
 
     let newName = prompt("Enter New Teacher Name");
     let newUsername = prompt("Enter New Username");
-    let newPassword = prompt("Enter New Password");
+    let newPassword = prompt("Enter New Password (leave empty to keep current)", "");
     let newGender = prompt("Enter New Gender");
     let newSubject = prompt("Enter New Subject");
     let newPhone = prompt("Enter New Phone");
 
-    if(newName && newUsername && newPassword && newGender && newSubject && newPhone){
+    if(newName && newUsername && newGender && newSubject && newPhone){
 
         let formData = new FormData();
 
         formData.append("id", id);
         formData.append("name", newName);
         formData.append("username", newUsername);
-        formData.append("password", newPassword);
+        if (newPassword) {
+            formData.append("password", newPassword);
+        }
         formData.append("gender", newGender);
         formData.append("subject", newSubject);
         formData.append("phone", newPhone);
@@ -622,5 +662,6 @@ function searchTeacher(){
 
 </script>
 
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

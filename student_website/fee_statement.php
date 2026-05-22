@@ -6,6 +6,7 @@ requireRole('student');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fee Statement - Student Portal</title>
@@ -229,28 +230,54 @@ requireRole('student');
         .payment-table tr:hover{
             background:#f8f9fa;
         }
+        .student-profile{
+            display:flex;
+            align-items:center;
+            gap:16px;
+            flex-wrap:wrap;
+        }
+        .student-profile-meta{
+            text-align:right;
+        }
+        .student-profile-meta .name{
+            display:block;
+            font-weight:700;
+            color:#1a1a2e;
+            font-size:16px;
+        }
+        .student-profile-meta .id-line{
+            display:block;
+            font-size:13px;
+            color:#666;
+            margin-top:2px;
+        }
+        .student-profile-meta .id-line strong{
+            color:#667eea;
+        }
+        .pdf-statement-date{
+            font-size:13px;
+            color:#888;
+            margin-top:6px;
+        }
         @media print{
-            .sidebar, .download-btn{
+            .sidebar, .topbar, .download-btn{
                 display:none !important;
             }
             .main{
                 margin:0 !important;
                 width:100% !important;
-                padding:20px !important;
+                padding:0 !important;
             }
             body{
                 background:white !important;
             }
             .content{
                 box-shadow:none !important;
-                border:1px solid #ddd !important;
-            }
-            .topbar{
-                box-shadow:none !important;
-                border-bottom:2px solid #333 !important;
+                border:none !important;
             }
         }
     </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
     <div class="sidebar">
@@ -302,18 +329,22 @@ requireRole('student');
         <div class="topbar">
             <h2>Fee Statement</h2>
             <div class="student-profile">
-                <button class="download-btn" onclick="downloadPDF()">
+                <div class="student-profile-meta">
+                    <span class="name" id="topbarStudentName">Student</span>
+                    <span class="id-line">ID: <strong id="topbarStudentId">—</strong></span>
+                </div>
+                <button type="button" class="download-btn" id="downloadPdfBtn" onclick="downloadPDF()" disabled>
                     <i class="fa-solid fa-file-pdf"></i>
                     <span>Download PDF</span>
                 </button>
-                <span id="studentName">Student</span>
             </div>
         </div>
 
-        <div class="content">
+        <div class="content" id="pdfContent">
             <div class="statement-header">
                 <h3>Official Fee Statement</h3>
                 <p>Student Portal - Academic Year 2024</p>
+                <p class="pdf-statement-date" id="statementGeneratedDate"></p>
             </div>
 
             <div class="student-info">
@@ -366,82 +397,145 @@ requireRole('student');
     </div>
 
     <script>
-        function loadFeeStatement() {
-            fetch('get_student_fee_status.php')
-                .then(response => response.json())
-                .then(data => {
-                    if (data.error) {
-                        console.error(data.error);
-                        return;
-                    }
+        let currentStudentId = '';
+        let statementReady = false;
 
-                    document.getElementById('studentId').textContent = 'Loading...';
-                    document.getElementById('studentNameDisplay').textContent = 'Loading...';
-                    document.getElementById('totalFees').textContent = '$' + data.total_fees.toFixed(2);
-                    document.getElementById('feesPaid').textContent = '$' + data.fees_paid.toFixed(2);
-                    document.getElementById('balance').textContent = '$' + data.balance.toFixed(2);
-                    
-                    const feeStatus = document.getElementById('feeStatus');
-                    feeStatus.textContent = data.fee_status.toUpperCase();
-                    feeStatus.className = 'status-' + data.fee_status;
-
-                    // Load student name
-                    loadStudentName();
-
-                    // Load payment history
-                    loadPaymentHistory();
-                })
-                .catch(error => console.error('Error loading fee statement:', error));
+        function formatMoney(amount) {
+            return '$' + Number(amount).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
         }
 
-        function loadStudentName() {
-            fetch('get_student_info.php')
-                .then(response => response.json())
-                .then(data => {
-                    if (data.student_name) {
-                        document.getElementById('studentName').textContent = data.student_name;
-                        document.getElementById('studentNameDisplay').textContent = data.student_name;
-                    }
-                })
-                .catch(error => console.error('Error loading student name:', error));
+        function setStudentIdentity(info) {
+            if (!info || info.error) {
+                return;
+            }
+            if (info.student_id) {
+                currentStudentId = info.student_id;
+                document.getElementById('studentId').textContent = info.student_id;
+                document.getElementById('topbarStudentId').textContent = info.student_id;
+            }
+            if (info.student_name) {
+                document.getElementById('studentNameDisplay').textContent = info.student_name;
+                document.getElementById('topbarStudentName').textContent = info.student_name;
+            }
         }
 
         function loadPaymentHistory() {
-            fetch('get_student_payments.php')
+            return fetch('get_student_payments.php')
                 .then(response => response.json())
                 .then(data => {
-                    if (data.error) {
-                        console.error(data.error);
-                        return;
-                    }
-
                     const tbody = document.getElementById('paymentHistoryBody');
                     tbody.innerHTML = '';
+
+                    if (data.error) {
+                        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Unable to load payments</td></tr>';
+                        return;
+                    }
 
                     if (data.payments && data.payments.length > 0) {
                         data.payments.forEach(payment => {
                             const row = document.createElement('tr');
+                            const payDate = payment.payment_date
+                                ? new Date(payment.payment_date).toLocaleDateString()
+                                : '—';
                             row.innerHTML = `
-                                <td>${new Date(payment.payment_date).toLocaleDateString()}</td>
-                                <td>$${payment.amount.toFixed(2)}</td>
-                                <td>${payment.payment_method}</td>
-                                <td>${payment.term}</td>
+                                <td>${payDate}</td>
+                                <td>${formatMoney(payment.amount)}</td>
+                                <td>${payment.payment_method || '—'}</td>
+                                <td>${payment.term || '—'}</td>
                             `;
                             tbody.appendChild(row);
                         });
                     } else {
                         tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No payment history available</td></tr>';
                     }
+                });
+        }
+
+        function loadFeeStatement() {
+            document.getElementById('statementGeneratedDate').textContent =
+                'Generated: ' + new Date().toLocaleString();
+
+            Promise.all([
+                fetch('get_student_fee_status.php').then(r => r.json()),
+                fetch('get_student_info.php').then(r => r.json()),
+                loadPaymentHistory()
+            ])
+                .then(([feeData, infoData]) => {
+                    if (feeData.error) {
+                        console.error(feeData.error);
+                        return;
+                    }
+
+                    setStudentIdentity(infoData);
+
+                    document.getElementById('totalFees').textContent = formatMoney(feeData.total_fees);
+                    document.getElementById('feesPaid').textContent = formatMoney(feeData.fees_paid);
+                    document.getElementById('balance').textContent = formatMoney(feeData.balance);
+
+                    const feeStatus = document.getElementById('feeStatus');
+                    const status = (feeData.fee_status || 'unpaid').toLowerCase();
+                    feeStatus.textContent = status.toUpperCase();
+                    feeStatus.className = 'status-' + status;
+
+                    statementReady = true;
+                    document.getElementById('downloadPdfBtn').disabled = false;
                 })
-                .catch(error => console.error('Error loading payment history:', error));
+                .catch(error => console.error('Error loading fee statement:', error));
         }
 
         function downloadPDF() {
-            window.print();
+            if (!statementReady) {
+                alert('Please wait for the fee statement to finish loading.');
+                return;
+            }
+
+            const element = document.getElementById('pdfContent');
+            const btn = document.getElementById('downloadPdfBtn');
+            const originalText = btn.innerHTML;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating…';
+
+            const filename = 'fee-statement' + (currentStudentId ? '-' + currentStudentId : '') + '.pdf';
+
+            const options = {
+                margin: [12, 12, 12, 12],
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            if (typeof html2pdf === 'undefined') {
+                window.print();
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+                return;
+            }
+
+            html2pdf()
+                .set(options)
+                .from(element)
+                .save()
+                .then(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                })
+                .catch(err => {
+                    console.error('PDF generation failed:', err);
+                    alert('Could not generate PDF. Opening print dialog instead — choose "Save as PDF".');
+                    window.print();
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                });
         }
 
-        // Load fee statement on page load
         loadFeeStatement();
     </script>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

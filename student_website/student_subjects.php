@@ -6,6 +6,7 @@ requireRole('student');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Subjects - Student Portal</title>
@@ -229,11 +230,13 @@ requireRole('student');
         <div class="topbar">
             <h2>My Subjects</h2>
             <div class="student-profile">
+                <span class="profile-avatar" aria-hidden="true"></span>
                 <span id="studentName">Student</span>
             </div>
         </div>
 
         <div class="content">
+            <p id="classSubjectsBanner" style="display:none;background:#e8f0fe;padding:14px 18px;border-radius:10px;margin-bottom:20px;color:#333;"></p>
             <div id="subjectsContainer">
                 <!-- Subjects will be loaded here -->
             </div>
@@ -251,7 +254,14 @@ requireRole('student');
                     }
 
                     const container = document.getElementById('subjectsContainer');
-                    
+                    const banner = document.getElementById('classSubjectsBanner');
+
+                    if (data.class_name) {
+                        banner.style.display = 'block';
+                        banner.textContent = 'Subjects for your class: ' + data.class_name +
+                            ' (assigned by your school admin).';
+                    }
+
                     if (data.subjects && data.subjects.length > 0) {
                         const grid = document.createElement('div');
                         grid.className = 'subjects-grid';
@@ -278,7 +288,7 @@ requireRole('student');
                         container.innerHTML = `
                             <div class="no-subjects">
                                 <i class="fa-solid fa-book-open"></i>
-                                <p>No subjects enrolled yet</p>
+                                <p>No subjects for your class yet. Your admin must assign subjects to ${data.class_name || 'your class'}.</p>
                             </div>
                         `;
                     }
@@ -301,5 +311,6 @@ requireRole('student');
         loadSubjects();
         loadStudentName();
     </script>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

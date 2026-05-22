@@ -1,0 +1,266 @@
+/* Profile avatar — empty placeholder (no external photo) */
+.profile-avatar,
+.profile-avatar-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e8ecf4 0%, #d0d7e6 100%);
+    border: 2px dashed #b8c5d9;
+    color: #6b7a90;
+    flex-shrink: 0;
+}
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+}
+.profile-avatar-sm {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+}
+.profile-avatar::before,
+.profile-avatar-sm::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f007";
+}
+.admin-profile .profile-avatar,
+.student-profile .profile-avatar,
+.teacher-info .profile-avatar {
+    margin-right: 0;
+}
+.student-info .profile-avatar-sm {
+    margin-right: 12px;
+}
+
+/* Admin sidebar: scrollable nav when many menu items */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar .logo {
+    flex-shrink: 0;
+    margin-bottom: 16px !important;
+}
+
+.sidebar ul {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 6px;
+    margin-bottom: 8px;
+}
+
+.sidebar ul::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar ul::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+}
+
+body:has(.sidebar) .main {
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+/* Portal dark mode — toggled via html[data-theme="dark"] */
+
+.theme-toggle-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10000;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 999px;
+    background: #081b4b;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.theme-toggle-btn:hover {
+    transform: translateY(-1px);
+    background: #1d5cff;
+}
+
+.theme-toggle-btn i {
+    font-size: 15px;
+}
+
+html[data-theme="dark"] .theme-toggle-btn {
+    background: #2d3748;
+    color: #f7fafc;
+}
+
+html[data-theme="dark"] .theme-toggle-btn:hover {
+    background: #4a5568;
+}
+
+html[data-theme="dark"] body {
+    background: #0f1419 !important;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .main {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .header,
+html[data-theme="dark"] .welcome-section,
+html[data-theme="dark"] .welcome-banner,
+html[data-theme="dark"] .content,
+html[data-theme="dark"] .dashboard-card,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .profile-section,
+html[data-theme="dark"] .fee-overview,
+html[data-theme="dark"] .student-info,
+html[data-theme="dark"] .summary-card,
+html[data-theme="dark"] .info-item,
+html[data-theme="dark"] .fee-stat-card,
+html[data-theme="dark"] .responsibility-card,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .backup-panel,
+html[data-theme="dark"] .form-box,
+html[data-theme="dark"] .table-container,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .container.login-page {
+    background: #1a2332 !important;
+    color: #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme="dark"] .topbar h2,
+html[data-theme="dark"] .header h1,
+html[data-theme="dark"] .welcome-section h3,
+html[data-theme="dark"] .welcome-banner h2,
+html[data-theme="dark"] .dashboard-card h4,
+html[data-theme="dark"] .card h3,
+html[data-theme="dark"] .profile-section h3,
+html[data-theme="dark"] .fee-overview-header h3,
+html[data-theme="dark"] .content h3,
+html[data-theme="dark"] .statement-header h3,
+html[data-theme="dark"] .admin-profile span,
+html[data-theme="dark"] .teacher-info strong,
+html[data-theme="dark"] .student-profile .student-name,
+html[data-theme="dark"] .fee-stat-value,
+html[data-theme="dark"] .info-item span,
+html[data-theme="dark"] .summary-card p {
+    color: #f7fafc !important;
+    -webkit-text-fill-color: #f7fafc !important;
+}
+
+html[data-theme="dark"] .topbar h2,
+html[data-theme="dark"] .header h1 {
+    background: none !important;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .welcome-section p,
+html[data-theme="dark"] .dashboard-card p,
+html[data-theme="dark"] .welcome-meta,
+html[data-theme="dark"] .student-id,
+html[data-theme="dark"] .teacher-info small,
+html[data-theme="dark"] .form-group label,
+html[data-theme="dark"] .info-item label,
+html[data-theme="dark"] .summary-card h4,
+html[data-theme="dark"] .fee-stat-card label {
+    color: #a0aec0 !important;
+}
+
+html[data-theme="dark"] .input-box input,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background: #2d3748 !important;
+    border-color: #4a5568 !important;
+    color: #f7fafc !important;
+}
+
+html[data-theme="dark"] .payment-table,
+html[data-theme="dark"] table {
+    background: #1a2332 !important;
+}
+
+html[data-theme="dark"] .payment-table th {
+    background: linear-gradient(135deg, #4c51bf, #553c9a) !important;
+}
+
+html[data-theme="dark"] .payment-table td,
+html[data-theme="dark"] table td {
+    border-color: #2d3748 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .payment-table tr:hover,
+html[data-theme="dark"] table tr:hover {
+    background: #2d3748 !important;
+}
+
+html[data-theme="dark"] .fee-stat-card,
+html[data-theme="dark"] .info-item,
+html[data-theme="dark"] .summary-card:not(.highlight) {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%) !important;
+    border-color: #4a5568 !important;
+}
+
+html[data-theme="dark"] .right-side,
+html[data-theme="dark"] .container:not(.login-page) {
+    background: #1a2332;
+}
+
+html[data-theme="dark"] .left-side {
+    filter: brightness(0.85);
+}
+
+html[data-theme="dark"] .hint-box,
+html[data-theme="dark"] .admin-note {
+    background: #2d3748 !important;
+    color: #cbd5e0 !important;
+}
+
+html[data-theme="dark"] .error-message {
+    background: #742a2a !important;
+    color: #fed7d7 !important;
+}
+
+html[data-theme="dark"] .results-locked-banner,
+html[data-theme="dark"] .fee-arrears-note.visible {
+    background: #744210 !important;
+    color: #faf089 !important;
+    border-color: #975a16 !important;
+}
+
+html[data-theme="dark"] body.login-body,
+html[data-theme="dark"] body {
+    background: #0f1419 !important;
+}
+
+html[data-theme="dark"] .top-bar,
+html[data-theme="dark"] .portal-wrapper,
+html[data-theme="dark"] .departments {
+    background: #1a2332;
+}
+
+html[data-theme="dark"] .portal-card,
+html[data-theme="dark"] .dept-card,
+html[data-theme="dark"] .announce-card {
+    background: #2d3748 !important;
+    color: #e2e8f0 !important;
+}

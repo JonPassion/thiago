@@ -6,6 +6,7 @@ requireRole('teacher');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Dashboard</title>
@@ -256,7 +257,7 @@ requireRole('teacher');
         <div class="header">
             <h1><i class="fa-solid fa-chalkboard-user"></i> Teacher Dashboard</h1>
             <div class="teacher-info">
-                <img src="https://i.pravatar.cc/100" alt="Teacher">
+                <span class="profile-avatar" aria-hidden="true"></span>
                 <div>
                     <strong id="teacherName">Teacher Name</strong>
                     <br>
@@ -427,7 +428,7 @@ requireRole('teacher');
                 <a href="#" class="quick-action-btn">
                     <i class="fa-solid fa-pen"></i> Quick Mark Entry
                 </a>
-                <a href="#" class="quick-action-btn">
+                <a href="attendance.php" class="quick-action-btn">
                     <i class="fa-solid fa-calendar-check"></i> Today's Attendance
                 </a>
                 <a href="#" class="quick-action-btn">
@@ -459,19 +460,21 @@ requireRole('teacher');
 
         // Load dashboard statistics
         function loadDashboardStats() {
-            // Simulated data - replace with actual API calls
-            document.getElementById('pendingMarks').textContent = '12';
-            document.getElementById('totalRecorded').textContent = '45';
-            document.getElementById('todayAttendance').textContent = '92%';
-            document.getElementById('studentsPresent').textContent = '23/25';
-            document.getElementById('assignedClasses').textContent = '3';
-            document.getElementById('classStudents').textContent = '75';
-            document.getElementById('resultsUploaded').textContent = '38';
-            document.getElementById('pendingReview').textContent = '5';
-            document.getElementById('subjectsTeaching').textContent = '4';
-            document.getElementById('activeClasses').textContent = '6';
-            document.getElementById('totalStudents').textContent = '75';
-            document.getElementById('newStudents').textContent = '8';
+            fetch('get_teacher_dashboard_stats.php')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('todayAttendance').textContent =
+                        (data.today_attendance_pct ?? 0) + '%';
+                    document.getElementById('studentsPresent').textContent =
+                        (data.students_present ?? 0) + '/' + (data.students_marked || data.class_students || 0);
+                    document.getElementById('assignedClasses').textContent = data.assigned_classes ?? 0;
+                    document.getElementById('classStudents').textContent = data.class_students ?? 0;
+                    document.getElementById('activeClasses').textContent = data.assigned_classes ?? 0;
+                    document.getElementById('subjectsTeaching').textContent = data.subjects_teaching ?? 0;
+                    document.getElementById('totalStudents').textContent = data.class_students ?? 0;
+                    document.getElementById('totalRecorded').textContent = data.total_results ?? 0;
+                })
+                .catch(error => console.error('Error loading stats:', error));
         }
 
         // Action functions
@@ -480,7 +483,7 @@ requireRole('teacher');
         }
 
         function openAttendance() {
-            alert('Attendance module - To be implemented');
+            window.location.href = 'attendance.php';
         }
 
         function openClasses() {
@@ -503,5 +506,6 @@ requireRole('teacher');
         loadTeacherInfo();
         loadDashboardStats();
     </script>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

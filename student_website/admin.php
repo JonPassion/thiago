@@ -6,647 +6,453 @@ requireRole('admin');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Portal Admin Dashboard</title>
-
+    <title>Admin Dashboard — Student Portal</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial, Helvetica, sans-serif;
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            background: #eef2f8;
+            display: flex;
+            min-height: 100vh;
+            color: #1e293b;
         }
 
-        body{
-            background:#f4f7fc;
-            display:flex;
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #0c1e4a 0%, #061228 100%);
+            color: #fff;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            padding: 24px 18px;
+            z-index: 100;
+            border-right: 1px solid rgba(255,255,255,0.06);
         }
 
-        /* Sidebar */
-
-        .sidebar{
-            width:250px;
-            height:100vh;
-            background:linear-gradient(to bottom,#081b4b,#02102e);
-            color:white;
-            position:fixed;
-            left:0;
-            top:0;
-            padding:20px;
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
         }
 
-        .logo{
-            font-size:28px;
-            font-weight:bold;
-            margin-bottom:40px;
-            display:flex;
-            align-items:center;
-            gap:10px;
+        .logo i {
+            font-size: 1.5rem;
+            color: #60a5fa;
         }
 
-        .sidebar ul{
-            list-style:none;
-        }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { margin: 6px 0; }
 
-        .sidebar ul li{
-            margin:18px 0;
-        }
-
-        .sidebar ul li a{
-            text-decoration:none;
-            color:white;
-            display:flex;
-            align-items:center;
-            gap:15px;
-            padding:14px;
-            border-radius:10px;
-            transition:0.3s;
-            font-size:17px;
+        .sidebar ul li a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.75);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
         }
 
         .sidebar ul li a:hover,
-        .sidebar ul li a.active{
-            background:#1d5cff;
+        .sidebar ul li a.active {
+            background: rgba(29, 92, 255, 0.35);
+            color: #fff;
         }
 
-        /* Main Content */
+        .sidebar ul li a i { width: 20px; text-align: center; }
 
-        .main{
-            margin-left:250px;
-            width:calc(100% - 250px);
-            padding:20px;
+        .main {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 28px 32px 40px;
+            min-height: 100vh;
         }
 
-        /* Topbar */
-
-        .topbar{
-            background:white;
-            padding:18px 25px;
-            border-radius:12px;
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            box-shadow:0 2px 8px rgba(0,0,0,0.1);
-            margin-bottom:25px;
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
         }
 
-        .topbar h2{
-            color:#081b4b;
+        .topbar-text h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.02em;
         }
 
-        .admin-profile{
-            display:flex;
-            align-items:center;
-            gap:10px;
-            font-size:18px;
+        .topbar-text p {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-top: 4px;
         }
 
-        .admin-profile img{
-            width:40px;
-            height:40px;
-            border-radius:50%;
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            padding: 10px 18px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+            font-weight: 600;
+            color: #334155;
         }
 
-        /* Cards */
-
-        .cards{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-            gap:20px;
-            margin-bottom:30px;
+        .hero-banner {
+            background: linear-gradient(135deg, #0c1e4a 0%, #1d4ed8 55%, #2563eb 100%);
+            border-radius: 16px;
+            padding: 32px 36px;
+            margin-bottom: 28px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
         }
 
-        .card{
-            background:white;
-            padding:25px;
-            border-radius:15px;
-            box-shadow:0 2px 8px rgba(0,0,0,0.1);
-            transition:0.3s;
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 220px;
+            height: 220px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
         }
 
-        .card:hover{
-            transform:translateY(-5px);
+        .hero-banner h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
         }
 
-        .card .icon{
-            width:70px;
-            height:70px;
-            border-radius:50%;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            font-size:30px;
-            margin-bottom:15px;
-            color:white;
+        .hero-banner p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            max-width: 520px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
         }
 
-        .blue{
-            background:#1d5cff;
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
         }
 
-        .green{
-            background:#17b857;
+        .stat-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 22px 24px;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
         }
 
-        .purple{
-            background:#8a3ffc;
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
         }
 
-        .orange{
-            background:#ff9800;
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(15,23,42,0.08);
         }
 
-        .card h3{
-            margin-bottom:10px;
-            color:#333;
+        .stat-card.students::before { background: #2563eb; }
+        .stat-card.teachers::before { background: #059669; }
+        .stat-card.classes::before { background: #7c3aed; }
+        .stat-card.subjects::before { background: #d97706; }
+
+        .stat-card .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 16px;
         }
 
-        .card p{
-            font-size:28px;
-            font-weight:bold;
-            color:#081b4b;
+        .stat-card.students .stat-icon { background: #eff6ff; color: #2563eb; }
+        .stat-card.teachers .stat-icon { background: #ecfdf5; color: #059669; }
+        .stat-card.classes .stat-icon { background: #f5f3ff; color: #7c3aed; }
+        .stat-card.subjects .stat-icon { background: #fffbeb; color: #d97706; }
+
+        .stat-card .label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+            margin-bottom: 6px;
         }
 
-        /* Dashboard Sections */
-
-        .dashboard{
-            display:grid;
-            grid-template-columns:2fr 1fr;
-            gap:20px;
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.03em;
         }
 
-        .chart-box,
-        .recent-box{
-            background:white;
-            padding:20px;
-            border-radius:15px;
-            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+        .overview-panel {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 32px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(15,23,42,0.05);
         }
 
-        .chart-box h3,
-        .recent-box h3{
-            margin-bottom:20px;
-            color:#081b4b;
+        .overview-panel h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
         }
 
-        /* Fake Chart */
-
-        .chart{
-            width:100%;
-            height:300px;
-            position:relative;
-            background:#f1f5ff;
-            border-radius:10px;
-            overflow:hidden;
+        .overview-panel .subtitle {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
         }
 
-        .line{
-            position:absolute;
-            width:100%;
-            height:100%;
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
         }
 
-        .line svg{
-            width:100%;
-            height:100%;
+        .module-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            text-decoration: none;
+            color: #1e293b;
+            transition: background 0.2s, border-color 0.2s;
         }
 
-        /* Recent Students */
-
-        .student{
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            padding:15px 0;
-            border-bottom:1px solid #ddd;
+        .module-link:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
         }
 
-        .student:last-child{
-            border:none;
+        .module-link .module-text strong {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 2px;
         }
 
-        .student-info{
-            display:flex;
-            align-items:center;
-            gap:12px;
+        .module-link .module-text span {
+            font-size: 0.8rem;
+            color: #64748b;
         }
 
-        .student-info img{
-            width:45px;
-            height:45px;
-            border-radius:50%;
+        .module-link i.fa-chevron-right {
+            color: #94a3b8;
+            font-size: 0.85rem;
         }
 
-        .status{
-            background:#d4f8df;
-            color:#17b857;
-            padding:5px 12px;
-            border-radius:20px;
-            font-size:14px;
+        @media (max-width: 1100px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .modules-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
-        /* Quick Actions */
-
-        .quick-actions{
-            margin-top:30px;
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-            gap:20px;
-        }
-
-        .action-box{
-            background:white;
-            padding:25px;
-            border-radius:15px;
-            text-align:center;
-            box-shadow:0 2px 8px rgba(0,0,0,0.1);
-            transition:0.3s;
-        }
-
-        .action-box:hover{
-            transform:translateY(-5px);
-        }
-
-        .action-box i{
-            font-size:40px;
-            margin-bottom:15px;
-        }
-
-        .action-box h3{
-            color:#081b4b;
-        }
-
-        /* Responsive */
-
-        @media(max-width:900px){
-
-            .dashboard{
-                grid-template-columns:1fr;
-            }
-
-            .sidebar{
-                width:80px;
-            }
-
+        @media (max-width: 900px) {
+            .sidebar { width: 72px; padding: 16px 10px; }
             .sidebar .logo span,
-            .sidebar ul li a span{
-                display:none;
-            }
-
-            .main{
-                margin-left:80px;
-                width:calc(100% - 80px);
-            }
+            .sidebar ul li a span { display: none; }
+            .main { margin-left: 72px; width: calc(100% - 72px); padding: 20px; }
+            .modules-grid { grid-template-columns: 1fr; }
         }
-
     </style>
-
 </head>
 <body>
 
-    <!-- Sidebar -->
-
     <div class="sidebar">
-
         <div class="logo">
             <i class="fa-solid fa-graduation-cap"></i>
             <span>Student Portal</span>
         </div>
-
         <ul>
-
-            <li>
-                <a href="#" class="active">
-                    <i class="fa-solid fa-house"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="students.php">
-                    <i class="fa-solid fa-user-graduate"></i>
-                    <span>Students</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="teachers.php">
-                    <i class="fa-solid fa-chalkboard-user"></i>
-                    <span>Teachers</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="fee_management.php">
-                    <i class="fa-solid fa-dollar-sign"></i>
-                    <span>Fee Management</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="results_management.php">
-                    <i class="fa-solid fa-chart-line"></i>
-                    <span>Results</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="classes.php">
-                    <i class="fa-solid fa-book-open"></i>
-                    <span>Classes</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="subjects.php">
-                    <i class="fa-solid fa-book"></i>
-                    <span>Subjects</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="permissions.php">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Permissions</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="reports.php">
-                    <i class="fa-solid fa-chart-column"></i>
-                    <span>Reports</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="settings.php">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Settings</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="logout.php">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    <span>Logout</span>
-                </a>
-            </li>
-
+            <li><a href="admin.php" class="active"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+            <li><a href="students.php"><i class="fa-solid fa-user-graduate"></i><span>Students</span></a></li>
+            <li><a href="teachers.php"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></a></li>
+            <li><a href="fee_management.php"><i class="fa-solid fa-dollar-sign"></i><span>Fee Management</span></a></li>
+            <li><a href="results_management.php"><i class="fa-solid fa-chart-line"></i><span>Results</span></a></li>
+            <li><a href="teacher_assignments.php"><i class="fa-solid fa-user-check"></i><span>Assign Teachers</span></a></li>
+            <li><a href="classes.php"><i class="fa-solid fa-book-open"></i><span>Classes</span></a></li>
+            <li><a href="subjects.php"><i class="fa-solid fa-book"></i><span>Subjects</span></a></li>
+            <li><a href="attendance.php"><i class="fa-solid fa-clipboard-user"></i><span>Attendance</span></a></li>
+            <li><a href="permissions.php"><i class="fa-solid fa-shield-halved"></i><span>Permissions</span></a></li>
+            <li><a href="reports.php"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a></li>
+            <li><a href="backup.php"><i class="fa-solid fa-database"></i><span>Backup</span></a></li>
+            <li><a href="settings.php"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            <li><a href="logout.php"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
         </ul>
-
     </div>
-
-    <!-- Main Content -->
 
     <div class="main">
-
-        <!-- Topbar -->
-
         <div class="topbar">
-
-            <h2>Welcome, Admin</h2>
-
+            <div class="topbar-text">
+                <h1>Dashboard</h1>
+                <p>School administration overview</p>
+            </div>
             <div class="admin-profile">
-
-                <img src="https://i.pravatar.cc/100" alt="">
-
-                <span>Admin</span>
-
+                <span class="profile-avatar" aria-hidden="true"></span>
+                <span>Administrator</span>
             </div>
-
         </div>
 
-        <!-- Cards -->
-
-        <div class="card">
-
-    <div class="icon blue">
-        <i class="fa-solid fa-user-graduate"></i>
-    </div>
-
-    <h3>Students</h3>
-
-    <p id="totalStudents">0</p>
-
-</div>
-            <div class="card">
-
-    <div class="icon green">
-        <i class="fa-solid fa-chalkboard-user"></i>
-    </div>
-
-    <h3>Teachers</h3>
-
-    <p id="totalTeachers">0</p>
-
-</div>
-
-            <div class="card">
-
-    <div class="icon purple">
-        <i class="fa-solid fa-book-open"></i>
-    </div>
-
-    <h3>Classes</h3>
-
-    <p id="totalClasses">0</p>
-
-</div>
-            <div class="card">
-
-    <div class="icon orange">
-        <i class="fa-solid fa-book"></i>
-    </div>
-
-    <h3>Subjects</h3>
-
-    <p id="totalSubjects">0</p>
-
-</div>
-
-        <!-- Dashboard -->
-
-        <div class="dashboard">
-
-            <!-- Chart -->
-
-            <div class="chart-box">
-
-                <h3>Students Overview</h3>
-
-                <div class="chart">
-
-                    <div class="line">
-
-                        <svg viewBox="0 0 500 300">
-
-                            <polyline
-                                fill="none"
-                                stroke="#1d5cff"
-                                stroke-width="5"
-                                points="20,220 100,180 180,160 260,170 340,120 420,100"
-                            />
-
-                        </svg>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Recent Students -->
-
-            <div class="recent-box">
-
-                <h3>Recent Students</h3>
-
-                <div class="student">
-
-                    <div class="student-info">
-
-                        <img src="https://i.pravatar.cc/50?img=1">
-
-                        <div>
-                            <strong>John Banda</strong><br>
-                            Form 4A
-                        </div>
-
-                    </div>
-
-                    <span class="status">Active</span>
-
-                </div>
-
-                <div class="student">
-
-                    <div class="student-info">
-
-                        <img src="https://i.pravatar.cc/50?img=2">
-
-                        <div>
-                            <strong>Sarah Moyo</strong><br>
-                            Form 3B
-                        </div>
-
-                    </div>
-
-                    <span class="status">Active</span>
-
-                </div>
-
-                <div class="student">
-
-                    <div class="student-info">
-
-                        <img src="https://i.pravatar.cc/50?img=3">
-
-                        <div>
-                            <strong>Mike Dube</strong><br>
-                            Form 2A
-                        </div>
-
-                    </div>
-
-                    <span class="status">Active</span>
-
-                </div>
-
-                <div class="student">
-
-                    <div class="student-info">
-
-                        <img src="https://i.pravatar.cc/50?img=4">
-
-                        <div>
-                            <strong>Linda Ncube</strong><br>
-                            Form 1C
-                        </div>
-
-                    </div>
-
-                    <span class="status">Active</span>
-
-                </div>
-
-            </div>
-
+        <section class="hero-banner">
+            <h2>Welcome to the Admin Portal</h2>
+            <p>Manage students, teachers, classes, fees, results, and attendance from one central control panel.</p>
+        </section>
+
+        <div class="stats-grid">
+            <a href="students.php" class="stat-card students">
+                <div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                <div class="label">Students</div>
+                <div class="value" id="totalStudents">—</div>
+            </a>
+            <a href="teachers.php" class="stat-card teachers">
+                <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <div class="label">Teachers</div>
+                <div class="value" id="totalTeachers">—</div>
+            </a>
+            <a href="classes.php" class="stat-card classes">
+                <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+                <div class="label">Classes</div>
+                <div class="value" id="totalClasses">—</div>
+            </a>
+            <a href="subjects.php" class="stat-card subjects">
+                <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+                <div class="label">Subjects</div>
+                <div class="value" id="totalSubjects">—</div>
+            </a>
         </div>
 
-        <!-- Quick Actions -->
-
-        <div class="quick-actions">
-
-            <div class="action-box">
-
-                <i class="fa-solid fa-user-plus" style="color:#1d5cff;"></i>
-
-                <h3>Add Student</h3>
-
+        <section class="overview-panel">
+            <h3>Management modules</h3>
+            <p class="subtitle">Quick access to core school operations</p>
+            <div class="modules-grid">
+                <a href="students.php" class="module-link">
+                    <div class="module-text">
+                        <strong>Students</strong>
+                        <span>Enrolment & profiles</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="teachers.php" class="module-link">
+                    <div class="module-text">
+                        <strong>Teachers</strong>
+                        <span>Staff accounts</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="teacher_assignments.php" class="module-link">
+                    <div class="module-text">
+                        <strong>Assign teachers</strong>
+                        <span>Classes & subjects</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="fee_management.php" class="module-link">
+                    <div class="module-text">
+                        <strong>Fee management</strong>
+                        <span>Payments & balances</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="results_management.php" class="module-link">
+                    <div class="module-text">
+                        <strong>Results</strong>
+                        <span>Marks & grades</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="attendance.php" class="module-link">
+                    <div class="module-text">
+                        <strong>Attendance</strong>
+                        <span>Daily records</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="classes.php" class="module-link">
+                    <div class="module-text">
+                        <strong>Classes</strong>
+                        <span>Class structure</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="subjects.php" class="module-link">
+                    <div class="module-text">
+                        <strong>Subjects</strong>
+                        <span>Curriculum</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="reports.php" class="module-link">
+                    <div class="module-text">
+                        <strong>Reports</strong>
+                        <span>Academic reports</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
             </div>
-
-            <div class="action-box">
-
-                <i class="fa-solid fa-user-tie" style="color:#17b857;"></i>
-
-                <h3>Add Teacher</h3>
-
-            </div>
-
-            <div class="action-box">
-
-                <i class="fa-solid fa-school" style="color:#8a3ffc;"></i>
-
-                <h3>Add Class</h3>
-
-            </div>
-
-            <div class="action-box">
-
-                <i class="fa-solid fa-book-medical" style="color:#ff9800;"></i>
-
-                <h3>Add Subject</h3>
-
-            </div>
-
-        </div>
-
+        </section>
     </div>
-<script>
 
-/* LOAD DASHBOARD COUNTS */
-
-function loadDashboardCounts(){
-
-    fetch("dashboard_counts.php")
-
-    .then(response => response.json())
-
-    .then(data => {
-
-        document.getElementById("totalStudents").innerText = data.students;
-        document.getElementById("totalTeachers").innerText = data.teachers;
-        document.getElementById("totalClasses").innerText = data.classes;
-        document.getElementById("totalSubjects").innerText = data.subjects;
-
-    })
-
-    .catch(error => {
-
-        console.log(error);
-
-    });
-
-}
-
-/* LOAD PAGE */
-
-loadDashboardCounts();
-
-</script>
+    <script>
+        fetch('dashboard_counts.php')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('totalStudents').textContent = data.students ?? 0;
+                document.getElementById('totalTeachers').textContent = data.teachers ?? 0;
+                document.getElementById('totalClasses').textContent = data.classes ?? 0;
+                document.getElementById('totalSubjects').textContent = data.subjects ?? 0;
+            })
+            .catch(() => {
+                ['totalStudents','totalTeachers','totalClasses','totalSubjects'].forEach(id => {
+                    document.getElementById(id).textContent = '—';
+                });
+            });
+    </script>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

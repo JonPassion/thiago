@@ -2,6 +2,7 @@
 session_start();
 header("Content-Type: application/json");
 include "db.php";
+include "check_fee_status.php";
 
 if (!isset($_SESSION['user_role']) || $_SESSION['user_role'] !== 'student') {
     http_response_code(403);
@@ -14,6 +15,8 @@ if (!isset($_SESSION['student_id'])) {
     echo json_encode(['error' => 'Access denied: Student ID not set']);
     exit();
 }
+
+denyStudentResultsAccess(true);
 
 $student_id = $_SESSION['student_id'];
 

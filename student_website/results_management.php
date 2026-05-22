@@ -2,10 +2,13 @@
 session_start();
 include 'auth.php';
 requireRole(['admin', 'teacher']);
+$isTeacher = ($_SESSION['user_role'] ?? '') === 'teacher';
+$isAdmin = !$isTeacher;
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Results Management - Admin</title>
@@ -248,6 +251,20 @@ requireRole(['admin', 'teacher']);
             font-size:16px;
             font-weight:600;
         }
+        .scope-note{
+            background:#fff3cd;
+            border:1px solid #ffc107;
+            color:#856404;
+            padding:14px 18px;
+            border-radius:10px;
+            margin-bottom:20px;
+            font-size:14px;
+        }
+        .scope-note.empty{
+            background:#f8d7da;
+            border-color:#f5c6cb;
+            color:#721c24;
+        }
     </style>
 </head>
 <body>
@@ -257,66 +274,26 @@ requireRole(['admin', 'teacher']);
             <span>Student Portal</span>
         </div>
         <ul>
-            <li>
-                <a href="admin.php">
-                    <i class="fa-solid fa-house"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li>
-                <a href="students.php">
-                    <i class="fa-solid fa-user-graduate"></i>
-                    <span>Students</span>
-                </a>
-            </li>
-            <li>
-                <a href="teachers.php">
-                    <i class="fa-solid fa-chalkboard-user"></i>
-                    <span>Teachers</span>
-                </a>
-            </li>
-            <li>
-                <a href="fee_management.php">
-                    <i class="fa-solid fa-dollar-sign"></i>
-                    <span>Fee Management</span>
-                </a>
-            </li>
-            <li>
-                <a href="results_management.php" class="active">
-                    <i class="fa-solid fa-chart-line"></i>
-                    <span>Results</span>
-                </a>
-            </li>
-            <li>
-                <a href="classes.php">
-                    <i class="fa-solid fa-book-open"></i>
-                    <span>Classes</span>
-                </a>
-            </li>
-            <li>
-                <a href="subjects.php">
-                    <i class="fa-solid fa-book"></i>
-                    <span>Subjects</span>
-                </a>
-            </li>
-            <li>
-                <a href="permissions.php">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Permissions</span>
-                </a>
-            </li>
-            <li>
-                <a href="settings.php">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Settings</span>
-                </a>
-            </li>
-            <li>
-                <a href="logout.php">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    <span>Logout</span>
-                </a>
-            </li>
+            <?php if ($isAdmin): ?>
+            <li><a href="admin.php"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+            <li><a href="students.php"><i class="fa-solid fa-user-graduate"></i><span>Students</span></a></li>
+            <li><a href="teachers.php"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></a></li>
+            <li><a href="fee_management.php"><i class="fa-solid fa-dollar-sign"></i><span>Fee Management</span></a></li>
+            <?php else: ?>
+            <li><a href="teacher-dashboard.php"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+            <?php endif; ?>
+            <li><a href="results_management.php" class="active"><i class="fa-solid fa-chart-line"></i><span>Enter Marks</span></a></li>
+            <?php if ($isTeacher): ?>
+            <li><a href="attendance.php"><i class="fa-solid fa-clipboard-user"></i><span>Attendance</span></a></li>
+            <li><a href="classes.php"><i class="fa-solid fa-book-open"></i><span>My Classes</span></a></li>
+            <?php else: ?>
+            <li><a href="classes.php"><i class="fa-solid fa-book-open"></i><span>Classes</span></a></li>
+            <li><a href="subjects.php"><i class="fa-solid fa-book"></i><span>Subjects</span></a></li>
+            <li><a href="permissions.php"><i class="fa-solid fa-shield-halved"></i><span>Permissions</span></a></li>
+            <li><a href="backup.php"><i class="fa-solid fa-database"></i><span>Backup</span></a></li>
+            <li><a href="settings.php"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            <?php endif; ?>
+            <li><a href="logout.php"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
         </ul>
     </div>
 
@@ -328,35 +305,28 @@ requireRole(['admin', 'teacher']);
 
     <div class="main">
         <div class="topbar">
-            <h2>Results Management</h2>
+            <h2><?php echo $isTeacher ? 'Enter Student Marks' : 'Results Management'; ?></h2>
             <div class="admin-profile">
-                <span>Admin</span>
+                <span><?php echo $isTeacher ? 'Teacher' : 'Admin'; ?></span>
             </div>
         </div>
 
         <div class="content">
+            <div id="scopeNote" class="scope-note" style="display:none;"></div>
             <div class="form-container">
                 <h3>Add Student Result</h3>
                 <form id="resultForm">
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Student:</label>
-                            <select id="studentSelect" required>
-                                <option value="">Select Student</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
                             <label>Subject:</label>
                             <select id="subjectSelect" required>
                                 <option value="">Select Subject</option>
-                                <option value="Mathematics">Mathematics</option>
-                                <option value="English">English</option>
-                                <option value="Physics">Physics</option>
-                                <option value="Chemistry">Chemistry</option>
-                                <option value="Biology">Biology</option>
-                                <option value="History">History</option>
-                                <option value="Geography">Geography</option>
-                                <option value="Computer Science">Computer Science</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Student:</label>
+                            <select id="studentSelect" required>
+                                <option value="">Select subject first</option>
                             </select>
                         </div>
                     </div>
@@ -383,7 +353,7 @@ requireRole(['admin', 'teacher']);
                 </form>
             </div>
 
-            <h3>All Results</h3>
+            <h3><?php echo $isTeacher ? 'My Entered Marks' : 'All Results'; ?></h3>
             <table class="results-table">
                 <thead>
                     <tr>
@@ -404,6 +374,8 @@ requireRole(['admin', 'teacher']);
     </div>
 
     <script>
+        const IS_TEACHER = <?php echo $isTeacher ? 'true' : 'false'; ?>;
+
         function calculateGrade(marks) {
             if (marks >= 90) return 'A';
             if (marks >= 80) return 'B';
@@ -427,15 +399,90 @@ requireRole(['admin', 'teacher']);
             return 'grade-' + grade.toLowerCase();
         }
 
-        function loadStudents() {
+        function showScopeNote(message, isEmpty) {
+            const note = document.getElementById('scopeNote');
+            note.textContent = message;
+            note.className = 'scope-note' + (isEmpty ? ' empty' : '');
+            note.style.display = 'block';
+        }
+
+        function fillStudentSelect(students, placeholder) {
+            const select = document.getElementById('studentSelect');
+            select.innerHTML = `<option value="">${placeholder || 'Select Student'}</option>`;
+            students.forEach(student => {
+                const label = student.class_name
+                    ? `${student.student_name} (${student.class_name})`
+                    : `${student.student_name} (${student.student_id})`;
+                select.innerHTML += `<option value="${student.student_id}">${label}</option>`;
+            });
+        }
+
+        function loadSubjects() {
+            const url = IS_TEACHER ? 'get_teacher_marking_options.php' : 'get_subjects.php';
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    const select = document.getElementById('subjectSelect');
+                    select.innerHTML = '<option value="">Select Subject</option>';
+
+                    const subjects = IS_TEACHER ? (data.subjects || []) : (data.subjects || []).map(s => s.subject_name);
+
+                    if (IS_TEACHER) {
+                        if (!subjects.length) {
+                            showScopeNote(
+                                'No subjects assigned to you yet. Ask the admin to assign you subjects under Assign Teachers or Subjects.',
+                                true
+                            );
+                            document.getElementById('resultForm').querySelector('button[type=submit]').disabled = true;
+                            return;
+                        }
+                        showScopeNote(
+                            'You can only enter marks for students in your classes and subjects assigned to you.',
+                            false
+                        );
+                    }
+
+                    subjects.forEach(name => {
+                        select.innerHTML += `<option value="${name}">${name}</option>`;
+                    });
+
+                    if (IS_TEACHER) {
+                        fillStudentSelect([], 'Select subject first');
+                    } else {
+                        loadAdminStudents();
+                    }
+                })
+                .catch(error => console.error('Error loading subjects:', error));
+        }
+
+        function loadAdminStudents() {
             fetch('fetch_students.php')
                 .then(response => response.json())
-                .then(students => {
-                    const select = document.getElementById('studentSelect');
-                    select.innerHTML = '<option value="">Select Student</option>';
-                    students.forEach(student => {
-                        select.innerHTML += `<option value="${student.student_id}">${student.student_name} (${student.student_id})</option>`;
-                    });
+                .then(students => fillStudentSelect(students))
+                .catch(error => console.error('Error loading students:', error));
+        }
+
+        function loadStudentsForSubject() {
+            const subject = document.getElementById('subjectSelect').value;
+            if (!subject) {
+                fillStudentSelect([], IS_TEACHER ? 'Select subject first' : 'Select Student');
+                return;
+            }
+
+            if (!IS_TEACHER) {
+                loadAdminStudents();
+                return;
+            }
+
+            fetch('get_teacher_marking_students.php?subject=' + encodeURIComponent(subject))
+                .then(response => response.json())
+                .then(data => {
+                    const students = data.students || [];
+                    if (!students.length) {
+                        fillStudentSelect([], 'No students for this subject');
+                        return;
+                    }
+                    fillStudentSelect(students);
                 })
                 .catch(error => console.error('Error loading students:', error));
         }
@@ -446,8 +493,14 @@ requireRole(['admin', 'teacher']);
                 .then(data => {
                     const tbody = document.getElementById('resultsTableBody');
                     tbody.innerHTML = '';
-                    
-                    data.results.forEach(result => {
+                    const rows = data.results || (Array.isArray(data) ? data : []);
+
+                    if (!rows.length) {
+                        tbody.innerHTML = '<tr><td colspan="7">No results yet</td></tr>';
+                        return;
+                    }
+
+                    rows.forEach(result => {
                         const grade = calculateGrade(result.marks);
                         const row = document.createElement('tr');
                         row.innerHTML = `
@@ -528,9 +581,11 @@ requireRole(['admin', 'teacher']);
             }
         }
 
-        // Load data on page load
-        loadStudents();
+        document.getElementById('subjectSelect').addEventListener('change', loadStudentsForSubject);
+
+        loadSubjects();
         loadResults();
     </script>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

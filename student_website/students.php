@@ -6,6 +6,7 @@ requireRole('admin');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Students Management</title>
@@ -217,6 +218,36 @@ table td{
     border-bottom:1px solid #ddd;
 }
 
+table th.col-password,
+table td.col-password{
+    width:72px;
+    max-width:72px;
+    padding:10px 6px;
+    vertical-align:middle;
+}
+
+table td.col-password code{
+    display:block;
+    max-width:68px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:10px;
+    line-height:1.2;
+}
+
+table td.actions-cell{
+    white-space:nowrap;
+    padding:10px 8px;
+    vertical-align:middle;
+}
+
+table td.actions-cell .action-btn{
+    padding:6px 10px;
+    font-size:12px;
+    margin-right:4px;
+}
+
 .action-btn{
     border:none;
     padding:8px 14px;
@@ -321,6 +352,13 @@ table td{
         </li>
 
         <li>
+            <li>
+                <a href="backup.php">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Backup</span>
+                </a>
+            </li>
+
             <a href="settings.php" data-permission="manage_settings">
                 <i class="fa-solid fa-gear"></i>
                 <span>Settings</span>
@@ -438,7 +476,7 @@ table td{
     <th>Gender</th>
     <th>Class</th>
     <th>Contact</th>
-    <th>Password</th>
+    <th>Password (hash)</th>
     <th>Actions</th>
 </tr>
 
@@ -488,27 +526,10 @@ function displayStudents(){
                 <td>${student.gender}</td>
                 <td>${student.class_name}</td>
                 <td>${student.parent_contact}</td>
-                <td>${student.password}</td>
-
-                <td>
-
-                    <button class="action-btn edit"
-                    onclick="editStudent(
-                        '${student.id}',
-                        '${student.student_name}',
-                        '${student.gender}',
-                        '${student.class_name}',
-                        '${student.parent_contact}',
-                        '${student.password}'
-                    )">
-                    Edit
-                    </button>
-
-                    <button class="action-btn delete"
-                    onclick="deleteStudent(${student.id})">
-                    Delete
-                    </button>
-
+                <td class="col-password"><code title="${(student.password || '').replace(/"/g, '&quot;')}">${student.password_display || '—'}</code></td>
+                <td class="actions-cell">
+                    <button class="action-btn edit" onclick="editStudent(${student.id})">Edit</button>
+                    <button class="action-btn delete" onclick="deleteStudent(${student.id})">Delete</button>
                 </td>
 
             </tr>
@@ -595,99 +616,51 @@ function addStudent(){
 /* DELETE STUDENT */
 
 function deleteStudent(id){
-
-    if(confirm("Are you sure you want to delete this student?")){
-
-        fetch("delete_student.php",{
-
-            method:"POST",
-
-            headers:{
-                "Content-Type":"application/x-www-form-urlencoded"
-            },
-
-            body:"id=" + id
-
-        })
-
-        .then(response => response.text())
-
-        .then(data => {
-
-            if(data == "success"){
-
-                alert("Student Deleted");
-
-                displayStudents();
-
-            }else{
-
-                alert("Delete Failed");
-
-            }
-
-        });
-
-    }
-
+    if (!confirm('Delete this student and all their results, fees, and attendance?')) return;
+    fetch('delete_student.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert(data.message || (data.success ? 'Deleted' : 'Failed'));
+        if (data.success) displayStudents();
+    })
+    .catch(() => alert('Delete request failed'));
 }
 
-/* EDIT STUDENT */
-
-function editStudent(id,name,gender,className,contact,password){
-
-    let newName = prompt("Edit Student Name", name);
-
-    let newGender = prompt("Edit Gender", gender);
-
-    let newClass = prompt("Edit Class", className);
-
-    let newContact = prompt("Edit Contact", contact);
-
-    let newPassword = prompt("Edit Password", password);
-
-    if(newName && newGender && newClass && newContact && newPassword){
-
-        fetch("edit_student.php",{
-
-            method:"POST",
-
-            headers:{
-                "Content-Type":"application/x-www-form-urlencoded"
-            },
-
-            body:
-            "id=" + id +
-            "&student_name=" + encodeURIComponent(newName) +
-            "&gender=" + encodeURIComponent(newGender) +
-            "&class_name=" + encodeURIComponent(newClass) +
-            "&parent_contact=" + encodeURIComponent(newContact) +
-            "&password=" + encodeURIComponent(newPassword)
-
-        })
-
-        .then(response => response.text())
-
-        .then(data => {
-
-            if(data == "success"){
-
-                alert("Student Updated");
-
-                displayStudents();
-
-            }else{
-
-                alert("Update Failed");
-
-                console.log(data);
-
-            }
-
+function editStudent(id) {
+    fetch('fetch_students.php')
+        .then(r => r.json())
+        .then(list => {
+            const student = list.find(s => String(s.id) === String(id));
+            if (!student) return;
+            const newName = prompt('Edit Student Name', student.student_name);
+            const newGender = prompt('Edit Gender', student.gender);
+            const newClass = prompt('Edit Class', student.class_name);
+            const newContact = prompt('Edit Contact', student.parent_contact);
+            const newPassword = prompt('New password (leave empty to keep)', '');
+            if (!newName || !newGender || !newClass || !newContact) return;
+            let body = 'id=' + id +
+                '&student_name=' + encodeURIComponent(newName) +
+                '&gender=' + encodeURIComponent(newGender) +
+                '&class_name=' + encodeURIComponent(newClass) +
+                '&parent_contact=' + encodeURIComponent(newContact);
+            if (newPassword) body += '&password=' + encodeURIComponent(newPassword);
+            fetch('edit_student.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body
+            })
+            .then(r => r.text())
+            .then(data => {
+                if (data === 'success') {
+                    alert('Student updated');
+                    displayStudents();
+                } else alert('Update failed');
+            });
         });
-
-    }
-
 }
 
 /* SEARCH STUDENT */
@@ -789,5 +762,6 @@ checkFeeStatus();
 
 </script>
 
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

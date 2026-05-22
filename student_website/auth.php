@@ -56,14 +56,23 @@ function redirectBasedOnRole() {
     $admin_pages = [
         'admin.php', 'students.php', 'teachers.php', 'fee_management.php',
         'results_management.php', 'classes.php', 'subjects.php', 'permissions.php',
-        'reports.php', 'settings.php',
+        'reports.php', 'settings.php', 'teacher_assignments.php', 'attendance.php',
+        'get_class_subjects.php', 'assign_class_subjects.php',
+        'add_class.php', 'delete_class.php', 'update_class.php',
+        'get_settings.php', 'save_settings.php',
     ];
 
-    $teacher_pages = ['teacher-dashboard.php', 'results_management.php', 'classes.php', 'subjects.php'];
+    $teacher_pages = [
+        'teacher-dashboard.php', 'results_management.php', 'classes.php', 'subjects.php',
+        'attendance.php', 'report_view.php',
+        'get_teacher_marking_options.php', 'get_teacher_marking_students.php',
+        'get_teacher_attendance_options.php',
+        'add_result.php', 'get_results.php', 'delete_result.php',
+    ];
 
     $student_pages = [
         'student_dashboard.php', 'student_results.php', 'student_subjects.php',
-        'fee_statement.php',
+        'fee_statement.php', 'student_reports.php', 'report_view.php',
     ];
 
     $allowed = false;

@@ -2,10 +2,13 @@
 session_start();
 include 'auth.php';
 requireRole(['admin', 'teacher']);
+$isTeacher = ($_SESSION['user_role'] ?? '') === 'teacher';
+$isAdmin = !$isTeacher;
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Classes Management</title>
@@ -282,67 +285,32 @@ table tr:hover{
 
     <div class="logo">
         <i class="fa-solid fa-school"></i>
-        <span>Admin</span>
+        <span><?php echo $isTeacher ? 'Teacher' : 'Admin'; ?></span>
     </div>
 
     <ul>
-
-        <li>
-            <a href="admin.php">
-                <i class="fa-solid fa-house"></i>
-                <span>Dashboard</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="students.php">
-                <i class="fa-solid fa-user-graduate"></i>
-                <span>Students</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="teachers.php">
-                <i class="fa-solid fa-chalkboard-user"></i>
-                <span>Teachers</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="classes.php" class="active">
-                <i class="fa-solid fa-book-open"></i>
-                <span>Classes</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="subjects.php">
-                <i class="fa-solid fa-book"></i>
-                <span>Subjects</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="reports.php">
-                <i class="fa-solid fa-chart-column"></i>
-                <span>Reports</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="settings.php">
-                <i class="fa-solid fa-gear"></i>
-                <span>Settings</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="logout.php">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                <span>Logout</span>
-            </a>
-        </li>
-
+        <?php if ($isAdmin): ?>
+        <li><a href="admin.php"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+        <li><a href="students.php"><i class="fa-solid fa-user-graduate"></i><span>Students</span></a></li>
+        <li><a href="teachers.php"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></a></li>
+        <li><a href="teacher_assignments.php"><i class="fa-solid fa-user-check"></i><span>Assign Teachers</span></a></li>
+        <?php else: ?>
+        <li><a href="teacher-dashboard.php"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+        <li><a href="results_management.php"><i class="fa-solid fa-chart-line"></i><span>Enter Marks</span></a></li>
+        <li><a href="attendance.php"><i class="fa-solid fa-clipboard-user"></i><span>Attendance</span></a></li>
+        <?php endif; ?>
+        <li><a href="classes.php" class="active"><i class="fa-solid fa-book-open"></i><span><?php echo $isTeacher ? 'My Classes' : 'Classes'; ?></span></a></li>
+        <li><a href="subjects.php"><i class="fa-solid fa-book"></i><span><?php echo $isTeacher ? 'My Subjects' : 'Subjects'; ?></span></a></li>
+        <?php if ($isAdmin): ?>
+        <li><a href="fee_management.php"><i class="fa-solid fa-dollar-sign"></i><span>Fee Management</span></a></li>
+        <li><a href="results_management.php"><i class="fa-solid fa-chart-line"></i><span>Results</span></a></li>
+        <li><a href="attendance.php"><i class="fa-solid fa-clipboard-user"></i><span>Attendance</span></a></li>
+        <li><a href="reports.php"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a></li>
+        <li><a href="permissions.php"><i class="fa-solid fa-shield-halved"></i><span>Permissions</span></a></li>
+        <li><a href="backup.php"><i class="fa-solid fa-database"></i><span>Backup</span></a></li>
+        <li><a href="settings.php"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+        <?php endif; ?>
+        <li><a href="logout.php"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
     </ul>
 
 </div>
@@ -354,8 +322,12 @@ table tr:hover{
     <!-- TOPBAR -->
 
     <div class="topbar">
-        <h2>Classes Management</h2>
+        <h2><?php echo $isTeacher ? 'My Classes' : 'Classes Management'; ?></h2>
     </div>
+
+    <p id="teacherScopeNote" style="<?php echo $isTeacher ? '' : 'display:none;'; ?>;margin-bottom:20px;color:#444;background:#e8f0fe;padding:12px 16px;border-radius:10px;">
+        Classes you are assigned to as class teacher or linked through your subjects.
+    </p>
 
     <!-- CARDS -->
 
@@ -363,89 +335,79 @@ table tr:hover{
 
         <div class="card">
             <i class="fa-solid fa-school"></i>
-            <h3>Total Classes</h3>
-            <p>15</p>
+            <h3><?php echo $isTeacher ? 'My Classes' : 'Total Classes'; ?></h3>
+            <p id="statTotalClasses">0</p>
+        </div>
+
+        <div class="card" <?php echo $isTeacher ? 'style="display:none;"' : ''; ?>>
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <h3>With Teacher</h3>
+            <p id="statAssigned">0</p>
         </div>
 
         <div class="card">
-            <i class="fa-solid fa-building"></i>
-            <h3>Departments</h3>
-            <p>4</p>
-        </div>
-
-        <div class="card">
-            <i class="fa-solid fa-door-open"></i>
-            <h3>Rooms</h3>
-            <p>20</p>
+            <i class="fa-solid fa-users"></i>
+            <h3>My Students</h3>
+            <p id="statStudents">0</p>
         </div>
 
     </div>
 
+    <?php if ($isAdmin): ?>
+    <div class="form-container" id="addClassPanel">
+        <h2>Add New Class</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Class Name</label>
+                <input type="text" id="newClassName" placeholder="e.g. Form 3A">
+            </div>
+            <div class="form-group">
+                <label>Capacity</label>
+                <input type="number" id="newClassCapacity" value="40" min="1">
+            </div>
+            <div class="form-group">
+                <label>Class Teacher (optional)</label>
+                <select id="newClassTeacher">
+                    <option value="">None</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn" type="button" id="addClassBtn">
+            <i class="fa-solid fa-plus"></i> Add Class
+        </button>
+        <p id="addClassMessage" style="margin-top:12px;font-weight:bold;"></p>
+    </div>
+    <?php endif; ?>
+
     <!-- FORM -->
 
-    <div class="form-container">
+    <div class="form-container" id="assignTeacherPanel">
 
-        <h2>Add New Class</h2>
+        <h2>Assign Teacher to Class</h2>
 
         <div class="form-grid">
 
             <div class="form-group">
-                <label>Class ID</label>
-                <input type="text" id="classId" readonly>
-            </div>
-
-            <div class="form-group">
-                <label>Class Name</label>
-                <select>
-                    <option>Select Class</option>
-                    <option>Form 1A</option>
-                    <option>Form 1B</option>
-                    <option>Form 2A</option>
-                    <option>Form 2B</option>
-                    <option>Form 3A</option>
-                    <option>Form 3B</option>
-                    <option>Form 4A</option>
-                    <option>Form 4B</option>
+                <label>Class</label>
+                <select id="assignClassSelect">
+                    <option value="">Select Class</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label>Class Teacher</label>
-                <select>
-                    <option>Select Teacher</option>
-                    <option>Mr Dube</option>
-                    <option>Mrs Moyo</option>
-                    <option>Miss Banda</option>
+                <select id="assignTeacherSelect">
+                    <option value="">Select Teacher</option>
                 </select>
-            </div>
-
-            <div class="form-group">
-                <label>Department</label>
-                <select>
-                    <option>Select Department</option>
-                    <option>Sciences</option>
-                    <option>Commercials</option>
-                    <option>Arts</option>
-                    <option>Technical</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Room Number</label>
-                <input type="text" placeholder="Enter Room Number">
-            </div>
-
-            <div class="form-group">
-                <label>Class Capacity</label>
-                <input type="number" placeholder="Enter Number of Students">
             </div>
 
         </div>
 
-        <button class="btn">
-            <i class="fa-solid fa-plus"></i>
-            Add Class
+        <button class="btn" id="assignBtn" type="button">
+            <i class="fa-solid fa-user-check"></i>
+            Assign Teacher
         </button>
+        <p id="assignMessage" style="margin-top:12px;font-weight:bold;"></p>
 
     </div>
 
@@ -453,46 +415,22 @@ table tr:hover{
 
     <div class="table-container">
 
-        <h2>Available Classes</h2>
+        <h2><?php echo $isTeacher ? 'Classes I Teach' : 'Available Classes'; ?></h2>
 
         <table>
-
+            <thead>
             <tr>
-                <th>Class ID</th>
+                <th>ID</th>
                 <th>Class Name</th>
                 <th>Teacher</th>
-                <th>Department</th>
-                <th>Room</th>
+                <th>Capacity</th>
                 <th>Students</th>
                 <th>Actions</th>
             </tr>
-
-            <tr>
-                <td>CLS-1001</td>
-                <td>Form 1A</td>
-                <td>Mr Dube</td>
-                <td>Sciences</td>
-                <td>R12</td>
-                <td>40</td>
-                <td>
-                    <button class="edit">Edit</button>
-                    <button class="delete">Delete</button>
-                </td>
-            </tr>
-
-            <tr>
-                <td>CLS-1002</td>
-                <td>Form 2B</td>
-                <td>Mrs Moyo</td>
-                <td>Commercials</td>
-                <td>R7</td>
-                <td>35</td>
-                <td>
-                    <button class="edit">Edit</button>
-                    <button class="delete">Delete</button>
-                </td>
-            </tr>
-
+            </thead>
+            <tbody id="classesTableBody">
+                <tr><td colspan="6">Loading...</td></tr>
+            </tbody>
         </table>
 
     </div>
@@ -500,12 +438,148 @@ table tr:hover{
 </div>
 
 <script>
+const isAdmin = <?php echo $isAdmin ? 'true' : 'false'; ?>;
 
-let randomClassId = "CLS-" + Math.floor(1000 + Math.random() * 9000);
+function loadTeachers() {
+    return fetch('get_teachers_list.php')
+        .then(r => r.json())
+        .then(teachers => {
+            const assignSel = document.getElementById('assignTeacherSelect');
+            assignSel.innerHTML = '<option value="">Select Teacher</option>';
+            teachers.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t.id;
+                opt.textContent = t.teacher_name + (t.subject ? ' (' + t.subject + ')' : '');
+                assignSel.appendChild(opt);
+            });
+            return teachers;
+        });
+}
 
-document.getElementById("classId").value = randomClassId;
+function loadClasses() {
+    fetch('get_classes.php')
+        .then(r => r.json())
+        .then(data => {
+            const classes = data.classes || [];
+            const stats = data.stats || {};
 
+            document.getElementById('statTotalClasses').textContent = stats.total_classes ?? classes.length;
+            document.getElementById('statAssigned').textContent = stats.assigned ?? 0;
+            document.getElementById('statStudents').textContent = stats.total_students ?? 0;
+
+            const assignSel = document.getElementById('assignClassSelect');
+            assignSel.innerHTML = '<option value="">Select Class</option>';
+            classes.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = c.class_name;
+                opt.dataset.teacherId = c.teacher_id || '';
+                assignSel.appendChild(opt);
+            });
+
+            const tbody = document.getElementById('classesTableBody');
+            if (!classes.length) {
+                const msg = isAdmin
+                    ? 'No classes found'
+                    : 'No classes assigned yet. Ask admin to assign you under Assign Teachers.';
+                tbody.innerHTML = `<tr><td colspan="6">${msg}</td></tr>`;
+                return;
+            }
+
+            if (!isAdmin) {
+                tbody.innerHTML = classes.map(c => `<tr>
+                    <td>${c.id}</td>
+                    <td><strong>${c.class_name}</strong></td>
+                    <td>${c.teacher_name || c.class_teacher || '—'}</td>
+                    <td>${c.capacity || '—'}</td>
+                    <td>${c.student_count ?? 0}</td>
+                    <td><a href="attendance.php" style="color:#1d5cff;">Attendance</a></td>
+                </tr>`).join('');
+                return;
+            }
+
+            fetch('get_teachers_list.php').then(r => r.json()).then(teachers => {
+                tbody.innerHTML = classes.map(c => {
+                    const options = teachers.map(t => {
+                        const selected = String(c.teacher_id) === String(t.id) ? ' selected' : '';
+                        return `<option value="${t.id}"${selected}>${t.teacher_name}</option>`;
+                    }).join('');
+                    return `<tr>
+                        <td>${c.id}</td>
+                        <td>${c.class_name}</td>
+                        <td><select class="row-teacher" data-class-id="${c.id}">
+                            <option value="">Unassigned</option>${options}
+                        </select></td>
+                        <td><input type="number" class="row-capacity" min="1" value="${c.capacity || 40}" style="width:70px;padding:6px;"></td>
+                        <td>${c.student_count ?? 0}</td>
+                        <td>
+                            <button class="edit" onclick="saveRowTeacher(${c.id}, this)">Save teacher</button>
+                            <button class="edit" onclick="saveRowCapacity(${c.id}, this)" style="margin-left:4px;">Save cap.</button>
+                            <button class="delete" onclick="deleteClass(${c.id})" style="margin-left:4px;">Delete</button>
+                        </td>
+                    </tr>`;
+                }).join('');
+            });
+        });
+}
+
+function assignTeacher() {
+    const classId = document.getElementById('assignClassSelect').value;
+    const teacherId = document.getElementById('assignTeacherSelect').value;
+    const msg = document.getElementById('assignMessage');
+
+    if (!classId || !teacherId) {
+        msg.textContent = 'Select both class and teacher';
+        msg.style.color = '#c00';
+        return;
+    }
+
+    fetch('assign_class_teacher.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ class_id: parseInt(classId, 10), teacher_id: parseInt(teacherId, 10) })
+    })
+    .then(r => r.json())
+    .then(data => {
+        msg.textContent = data.message;
+        msg.style.color = data.success ? '#17b857' : '#c00';
+        if (data.success) loadClasses();
+    });
+}
+
+function saveRowTeacher(classId, btn) {
+    const row = btn.closest('tr');
+    const sel = row.querySelector('.row-teacher');
+    const teacherId = sel ? sel.value : '';
+    if (!teacherId) return;
+
+    fetch('assign_class_teacher.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ class_id: classId, teacher_id: parseInt(teacherId, 10) })
+    })
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById('assignMessage').textContent = data.message;
+        document.getElementById('assignMessage').style.color = data.success ? '#17b857' : '#c00';
+        if (data.success) loadClasses();
+    });
+}
+
+if (isAdmin) {
+    document.getElementById('assignBtn').addEventListener('click', assignTeacher);
+    const addBtn = document.getElementById('addClassBtn');
+    if (addBtn) addBtn.addEventListener('click', addClass);
+    loadTeachers();
+} else {
+    document.getElementById('assignTeacherPanel').style.display = 'none';
+    const addPanel = document.getElementById('addClassPanel');
+    if (addPanel) addPanel.style.display = 'none';
+}
+
+loadClasses();
 </script>
 
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

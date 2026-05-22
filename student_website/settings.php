@@ -6,6 +6,7 @@ requireRole('admin');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Settings</title>
@@ -26,8 +27,6 @@ requireRole('admin');
             display:flex;
         }
 
-        /* Sidebar */
-
         .sidebar{
             width:250px;
             height:100vh;
@@ -37,6 +36,7 @@ requireRole('admin');
             left:0;
             top:0;
             padding:20px;
+            overflow-y:auto;
         }
 
         .logo{
@@ -73,15 +73,11 @@ requireRole('admin');
             background:#1d5cff;
         }
 
-        /* Main Content */
-
         .main{
             margin-left:250px;
             width:calc(100% - 250px);
             padding:20px;
         }
-
-        /* Topbar */
 
         .topbar{
             background:white;
@@ -104,14 +100,6 @@ requireRole('admin');
             gap:10px;
             font-size:18px;
         }
-
-        .admin-profile img{
-            width:40px;
-            height:40px;
-            border-radius:50%;
-        }
-
-        /* Settings Sections */
 
         .settings-grid{
             display:grid;
@@ -160,8 +148,6 @@ requireRole('admin');
             border-color:#1d5cff;
         }
 
-        /* Buttons */
-
         .btn{
             border:none;
             background:#1d5cff;
@@ -185,8 +171,6 @@ requireRole('admin');
         .danger-btn:hover{
             background:#d94444;
         }
-
-        /* Switch */
 
         .switch-box{
             display:flex;
@@ -239,23 +223,17 @@ requireRole('admin');
             transform:translateX(27px);
         }
 
-        /* Responsive */
+        .status-msg{
+            margin-top:12px;
+            font-weight:bold;
+            min-height:1.2em;
+        }
 
         @media(max-width:900px){
-
-            .sidebar{
-                width:80px;
-            }
-
+            .sidebar{width:80px;}
             .sidebar .logo span,
-            .sidebar ul li a span{
-                display:none;
-            }
-
-            .main{
-                margin-left:80px;
-                width:calc(100% - 80px);
-            }
+            .sidebar ul li a span{display:none;}
+            .main{margin-left:80px;width:calc(100% - 80px);}
         }
 
     </style>
@@ -263,8 +241,6 @@ requireRole('admin');
 </head>
 
 <body>
-
-    <!-- Sidebar -->
 
     <div class="sidebar">
 
@@ -274,243 +250,157 @@ requireRole('admin');
         </div>
 
         <ul>
-
-            <li>
-                <a href="admin.php">
-                    <i class="fa-solid fa-house"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="students.php">
-                    <i class="fa-solid fa-user-graduate"></i>
-                    <span>Students</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="teachers.php">
-                    <i class="fa-solid fa-chalkboard-user"></i>
-                    <span>Teachers</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="classes.php">
-                    <i class="fa-solid fa-book-open"></i>
-                    <span>Classes</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="subjects.php">
-                    <i class="fa-solid fa-book"></i>
-                    <span>Subjects</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="reports.php">
-                    <i class="fa-solid fa-chart-column"></i>
-                    <span>Reports</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="settings.php" class="active">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Settings</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="login.php">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    <span>Logout</span>
-                </a>
-            </li>
-
+            <li><a href="admin.php"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+            <li><a href="students.php"><i class="fa-solid fa-user-graduate"></i><span>Students</span></a></li>
+            <li><a href="teachers.php"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></a></li>
+            <li><a href="classes.php"><i class="fa-solid fa-book-open"></i><span>Classes</span></a></li>
+            <li><a href="subjects.php"><i class="fa-solid fa-book"></i><span>Subjects</span></a></li>
+            <li><a href="reports.php"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a></li>
+            <li><a href="backup.php"><i class="fa-solid fa-database"></i><span>Backup</span></a></li>
+            <li><a href="settings.php" class="active"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            <li><a href="logout.php"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
         </ul>
 
     </div>
 
-    <!-- Main -->
-
     <div class="main">
 
-        <!-- Topbar -->
-
         <div class="topbar">
-
             <h2>Admin Settings</h2>
-
             <div class="admin-profile">
-
-                <img src="https://i.pravatar.cc/100" alt="">
-
+                <span class="profile-avatar" aria-hidden="true"></span>
                 <span>Admin</span>
-
             </div>
-
         </div>
-
-        <!-- Settings Grid -->
 
         <div class="settings-grid">
 
-            <!-- School Settings -->
+            <div class="settings-box backup-panel">
+                <h3><i class="fa-solid fa-database"></i> Database Backup</h3>
+                <p style="color:#666;margin-bottom:16px;line-height:1.5;">
+                    Create and download full database backups. Recommended before bulk changes or updates.
+                </p>
+                <a href="backup.php" class="btn" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                    Open Backup Manager
+                </a>
+            </div>
 
             <div class="settings-box">
-
-                <h3>
-                    <i class="fa-solid fa-school"></i>
-                    School Information
-                </h3>
-
+                <h3><i class="fa-solid fa-school"></i> School Information</h3>
                 <div class="form-group">
-
                     <label>School Name</label>
-
-                    <input type="text" value="Student Portal Academy">
-
+                    <input type="text" id="schoolName">
                 </div>
-
                 <div class="form-group">
-
                     <label>School Email</label>
-
-                    <input type="email" value="admin@school.com">
-
+                    <input type="email" id="schoolEmail">
                 </div>
-
                 <div class="form-group">
-
                     <label>Phone Number</label>
-
-                    <input type="text" value="+263 71 161 0500">
-
+                    <input type="text" id="schoolPhone">
                 </div>
-
-                <button class="btn">
-                    Save Changes
-                </button>
-
+                <button class="btn" type="button" id="saveSchoolBtn">Save Changes</button>
+                <p class="status-msg" id="schoolStatus"></p>
             </div>
 
-            <!-- Account Settings -->
-
             <div class="settings-box">
-
-                <h3>
-                    <i class="fa-solid fa-user"></i>
-                    Account Settings
-                </h3>
-
+                <h3><i class="fa-solid fa-user"></i> Account Settings</h3>
                 <div class="form-group">
-
                     <label>Admin Username</label>
-
-                    <input type="text" value="admin">
-
+                    <input type="text" id="adminUsername" value="admin" readonly>
                 </div>
-
                 <div class="form-group">
-
                     <label>Change Password</label>
-
-                    <input type="password" placeholder="Enter new password">
-
+                    <input type="password" id="adminPassword" placeholder="Enter new password">
                 </div>
-
                 <div class="form-group">
-
                     <label>Confirm Password</label>
-
-                    <input type="password" placeholder="Confirm password">
-
+                    <input type="password" id="adminPasswordConfirm" placeholder="Confirm password">
                 </div>
-
-                <button class="btn">
-                    Update Account
-                </button>
-
+                <button class="btn" type="button" id="saveAccountBtn">Update Account</button>
+                <p class="status-msg" id="accountStatus"></p>
             </div>
 
-            <!-- System Settings -->
-
             <div class="settings-box">
-
-                <h3>
-                    <i class="fa-solid fa-sliders"></i>
-                    System Settings
-                </h3>
-
+                <h3><i class="fa-solid fa-sliders"></i> System Settings</h3>
                 <div class="switch-box">
-
                     <span>Email Notifications</span>
-
                     <label class="switch">
-                        <input type="checkbox" checked>
+                        <input type="checkbox" id="emailNotifications">
                         <span class="slider"></span>
                     </label>
-
                 </div>
-
                 <div class="switch-box">
-
                     <span>Allow Student Registration</span>
-
                     <label class="switch">
-                        <input type="checkbox" checked>
+                        <input type="checkbox" id="allowRegistration">
                         <span class="slider"></span>
                     </label>
-
                 </div>
-
-                <div class="switch-box">
-
-                    <span>Dark Mode</span>
-
-                    <label class="switch">
-                        <input type="checkbox">
-                        <span class="slider"></span>
-                    </label>
-
-                </div>
-
-                <button class="btn">
-                    Save Preferences
-                </button>
-
-            </div>
-
-            <!-- Danger Zone -->
-
-            <div class="settings-box">
-
-                <h3>
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    Danger Zone
-                </h3>
-
-                <div class="form-group">
-
-                    <label>Reset System Data</label>
-
-                    <input type="text" placeholder="Type RESET to confirm">
-
-                </div>
-
-                <button class="btn danger-btn">
-                    Reset System
-                </button>
-
+                <button class="btn" type="button" id="saveSystemBtn">Save Preferences</button>
+                <p class="status-msg" id="systemStatus"></p>
             </div>
 
         </div>
 
     </div>
 
+    <script>
+    function setStatus(el, message, ok) {
+        el.textContent = message;
+        el.style.color = ok ? '#17b857' : '#c00';
+    }
+
+    function loadSettings() {
+        fetch('get_settings.php')
+            .then(r => r.json())
+            .then(data => {
+                if (!data.success || !data.settings) return;
+                const s = data.settings;
+                document.getElementById('schoolName').value = s.school_name || '';
+                document.getElementById('schoolEmail').value = s.school_email || '';
+                document.getElementById('schoolPhone').value = s.school_phone || '';
+                document.getElementById('emailNotifications').checked = s.email_notifications === '1';
+                document.getElementById('allowRegistration').checked = s.allow_student_registration === '1';
+            });
+    }
+
+    function saveSection(section, payload, statusEl) {
+        fetch('save_settings.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({ section }, payload))
+        })
+        .then(r => r.json())
+        .then(data => setStatus(statusEl, data.message || (data.success ? 'Saved' : 'Failed'), data.success))
+        .catch(() => setStatus(statusEl, 'Save request failed', false));
+    }
+
+    document.getElementById('saveSchoolBtn').addEventListener('click', function() {
+        saveSection('school', {
+            school_name: document.getElementById('schoolName').value,
+            school_email: document.getElementById('schoolEmail').value,
+            school_phone: document.getElementById('schoolPhone').value
+        }, document.getElementById('schoolStatus'));
+    });
+
+    document.getElementById('saveAccountBtn').addEventListener('click', function() {
+        saveSection('account', {
+            new_password: document.getElementById('adminPassword').value,
+            confirm_password: document.getElementById('adminPasswordConfirm').value
+        }, document.getElementById('accountStatus'));
+    });
+
+    document.getElementById('saveSystemBtn').addEventListener('click', function() {
+        saveSection('system', {
+            email_notifications: document.getElementById('emailNotifications').checked,
+            allow_student_registration: document.getElementById('allowRegistration').checked
+        }, document.getElementById('systemStatus'));
+    });
+
+    loadSettings();
+    </script>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>

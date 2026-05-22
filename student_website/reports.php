@@ -6,6 +6,7 @@ requireRole('admin');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="assets/theme.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reports Management</title>
@@ -105,11 +106,6 @@ requireRole('admin');
             font-size:18px;
         }
 
-        .admin-profile img{
-            width:40px;
-            height:40px;
-            border-radius:50%;
-        }
 
         /* Report Form */
 
@@ -332,14 +328,14 @@ requireRole('admin');
             </li>
 
             <li>
-                <a href="#">
+                <a href="settings.php">
                     <i class="fa-solid fa-gear"></i>
                     <span>Settings</span>
                 </a>
             </li>
 
             <li>
-                <a href="login.php">
+                <a href="logout.php">
                     <i class="fa-solid fa-right-from-bracket"></i>
                     <span>Logout</span>
                 </a>
@@ -360,11 +356,8 @@ requireRole('admin');
             <h2>Reports Management</h2>
 
             <div class="admin-profile">
-
-                <img src="https://i.pravatar.cc/100" alt="">
-
+                <span class="profile-avatar" aria-hidden="true"></span>
                 <span>Admin</span>
-
             </div>
 
         </div>
@@ -381,11 +374,8 @@ requireRole('admin');
 
                     <label>Student Name</label>
 
-                    <select>
-                        <option>Select Student</option>
-                        <option>John Banda</option>
-                        <option>Sarah Moyo</option>
-                        <option>Mike Dube</option>
+                    <select id="studentSelect">
+                        <option value="">Select Student</option>
                     </select>
 
                 </div>
@@ -394,11 +384,8 @@ requireRole('admin');
 
                     <label>Class</label>
 
-                    <select>
-                        <option>Select Class</option>
-                        <option>Form 1A</option>
-                        <option>Form 2B</option>
-                        <option>Form 3A</option>
+                    <select id="classFilter">
+                        <option value="">All Classes</option>
                     </select>
 
                 </div>
@@ -407,8 +394,8 @@ requireRole('admin');
 
                     <label>Term</label>
 
-                    <select>
-                        <option>Select Term</option>
+                    <select id="termSelect">
+                        <option value="">All Terms</option>
                         <option>Term 1</option>
                         <option>Term 2</option>
                         <option>Term 3</option>
@@ -420,7 +407,7 @@ requireRole('admin');
 
                     <label>Year</label>
 
-                    <input type="number" placeholder="Enter year">
+                    <input type="number" id="yearInput" placeholder="Enter year">
 
                 </div>
 
@@ -430,22 +417,22 @@ requireRole('admin');
 
             <div class="buttons">
 
-                <button class="btn blue">
+                <button class="btn blue" type="button" onclick="openReport('preview')">
                     <i class="fa-solid fa-file"></i>
                     Generate Report
                 </button>
 
-                <button class="btn green">
+                <button class="btn green" type="button" onclick="openReport('download')">
                     <i class="fa-solid fa-download"></i>
                     Download PDF
                 </button>
 
-                <button class="btn orange">
+                <button class="btn orange" type="button" onclick="openReport('print')">
                     <i class="fa-solid fa-print"></i>
                     Print Report
                 </button>
 
-                <button class="btn purple">
+                <button class="btn purple" type="button" onclick="openReport('preview')">
                     <i class="fa-solid fa-eye"></i>
                     Preview
                 </button>
@@ -461,54 +448,19 @@ requireRole('admin');
             <h2>Generated Reports</h2>
 
             <table>
-
+                <thead>
                 <tr>
                     <th>Report ID</th>
                     <th>Student</th>
                     <th>Class</th>
                     <th>Term</th>
-                    <th>Year</th>
+                    <th>Avg Marks</th>
                     <th>Actions</th>
                 </tr>
-
-                <tr>
-                    <td>REP-001</td>
-                    <td>John Banda</td>
-                    <td>Form 1A</td>
-                    <td>Term 1</td>
-                    <td>2025</td>
-                    <td>
-                        <button class="action-btn view">View</button>
-                        <button class="action-btn download">Download</button>
-                        <button class="action-btn print">Print</button>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>REP-002</td>
-                    <td>Sarah Moyo</td>
-                    <td>Form 2B</td>
-                    <td>Term 2</td>
-                    <td>2025</td>
-                    <td>
-                        <button class="action-btn view">View</button>
-                        <button class="action-btn download">Download</button>
-                        <button class="action-btn print">Print</button>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>REP-003</td>
-                    <td>Mike Dube</td>
-                    <td>Form 3A</td>
-                    <td>Term 1</td>
-                    <td>2025</td>
-                    <td>
-                        <button class="action-btn view">View</button>
-                        <button class="action-btn download">Download</button>
-                        <button class="action-btn print">Print</button>
-                    </td>
-                </tr>
+                </thead>
+                <tbody id="reportsTableBody">
+                <tr><td colspan="6">Loading...</td></tr>
+                </tbody>
 
             </table>
 
@@ -516,5 +468,98 @@ requireRole('admin');
 
     </div>
 
+    <script>
+        document.getElementById('yearInput').value = new Date().getFullYear();
+
+        function reportUrl(studentId, term, year) {
+            const qs = new URLSearchParams({ student_id: studentId, term: term || '', year: year || '' });
+            return 'report_view.php?' + qs.toString();
+        }
+
+        function openReport(mode) {
+            const studentId = document.getElementById('studentSelect').value;
+            const term = document.getElementById('termSelect').value;
+            const year = document.getElementById('yearInput').value;
+            if (!studentId) {
+                alert('Please select a student');
+                return;
+            }
+            const url = reportUrl(studentId, term, year);
+            if (mode === 'print') {
+                const w = window.open(url, '_blank');
+                w.onload = () => w.print();
+            } else {
+                window.open(url, '_blank');
+            }
+        }
+
+        function viewReport(studentId, term) {
+            const year = document.getElementById('yearInput').value;
+            window.open(reportUrl(studentId, term, year), '_blank');
+        }
+
+        function loadStudents() {
+            fetch('fetch_students.php')
+                .then(r => r.json())
+                .then(students => {
+                    const sel = document.getElementById('studentSelect');
+                    const classFilter = document.getElementById('classFilter');
+                    const classes = new Set();
+                    sel.innerHTML = '<option value="">Select Student</option>';
+                    students.forEach(s => {
+                        if (s.class_name) classes.add(s.class_name);
+                        const opt = document.createElement('option');
+                        opt.value = s.student_id;
+                        opt.textContent = s.student_name + ' (' + s.student_id + ')';
+                        opt.dataset.className = s.class_name || '';
+                        sel.appendChild(opt);
+                    });
+                    classFilter.innerHTML = '<option value="">All Classes</option>';
+                    [...classes].sort().forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c;
+                        opt.textContent = c;
+                        classFilter.appendChild(opt);
+                    });
+                });
+        }
+
+        function loadReportsList() {
+            fetch('get_reports_list.php')
+                .then(r => r.json())
+                .then(data => {
+                    const tbody = document.getElementById('reportsTableBody');
+                    const reports = data.reports || [];
+                    if (!reports.length) {
+                        tbody.innerHTML = '<tr><td colspan="6">No reports yet — add student results first</td></tr>';
+                        return;
+                    }
+                    tbody.innerHTML = reports.map(rep => `<tr>
+                        <td>${rep.report_id}</td>
+                        <td>${rep.student_name}</td>
+                        <td>${rep.class_name || '—'}</td>
+                        <td>${rep.term}</td>
+                        <td>${rep.average_marks ?? '—'}</td>
+                        <td>
+                            <button class="action-btn view" onclick="viewReport('${rep.student_id}', '${rep.term}')">View</button>
+                            <button class="action-btn download" onclick="viewReport('${rep.student_id}', '${rep.term}')">Download</button>
+                            <button class="action-btn print" onclick="viewReport('${rep.student_id}', '${rep.term}')">Print</button>
+                        </td>
+                    </tr>`).join('');
+                });
+        }
+
+        document.getElementById('classFilter').addEventListener('change', function() {
+            const cls = this.value;
+            document.querySelectorAll('#studentSelect option').forEach(opt => {
+                if (!opt.value) return;
+                opt.hidden = cls && opt.dataset.className !== cls;
+            });
+        });
+
+        loadStudents();
+        loadReportsList();
+    </script>
+    <script src="assets/theme.js" defer></script>
 </body>
 </html>
